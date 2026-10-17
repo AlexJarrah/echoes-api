@@ -401,6 +401,282 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalServerError'
+  /api/contributions/{contribution_id}/review:
+    patch:
+      summary: Review a contribution
+      operationId: reviewContribution
+      tags:
+        - Contributions
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: contribution_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewContributionRequest'
+      responses:
+        '200':
+          description: Contribution reviewed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contribution'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/contributions/{contribution_id}/votes:
+    get:
+      summary: Get all contribution votes
+      operationId: getContributionVotes
+      tags:
+        - Contributions
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: contribution_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Votes retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ContributionVote'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    put:
+      summary: Vote on a contribution
+      operationId: voteContribution
+      tags:
+        - Contributions
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: contribution_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VoteContributionRequest'
+      responses:
+        '200':
+          description: Vote recorded successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContributionVote'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    delete:
+      summary: Remove vote from a contribution
+      operationId: removeContributionVote
+      tags:
+        - Contributions
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: contribution_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/contributions/{contribution_id}:
+    get:
+      summary: Get a contribution
+      operationId: getContribution
+      tags:
+        - Contributions
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: contribution_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Contribution retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contribution'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    delete:
+      summary: Delete a pending contribution
+      operationId: deleteContribution
+      tags:
+        - Contributions
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: contribution_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/contributions:
+    get:
+      summary: List contributions
+      operationId: getContributions
+      tags:
+        - Contributions
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: user_id
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+          description: Filter by author
+        - name: entity_id
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+          description: Filter by entity involvement
+        - name: status
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/ContributionStatus'
+          description: Filter by status
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: uint32
+            default: 50
+            maximum: 100
+        - name: offset
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: uint32
+            default: 0
+      responses:
+        '200':
+          description: Contributions retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Contribution'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      summary: Propose a contribution
+      operationId: proposeContribution
+      tags:
+        - Contributions
+      security:
+        - CookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContributionChanges'
+      responses:
+        '201':
+          description: Contribution proposed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contribution'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
   /api/conversations/{conversation_id}/messages/{message_id}/reactions/{emoji}:
     put:
       summary: Add a reaction to a message.
@@ -2670,6 +2946,38 @@ components:
         artist_id:
           type: string
           format: uuid
+    AlbumArtistContributions:
+      type: object
+      minProperties: 1
+      additionalProperties: false
+      properties:
+        create:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/AlbumArtistContribution'
+        remove:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/AlbumArtistContribution'
+    AlbumArtistContribution:
+      type: object
+      required:
+        - album_id
+        - artist_id
+      additionalProperties: false
+      properties:
+        album_id:
+          type: string
+          format: uuid
+          description: ID or reference ID.
+        artist_id:
+          type: string
+          format: uuid
+          description: ID or reference ID.
     AlbumAsset:
       type: object
       required:
@@ -2686,6 +2994,55 @@ components:
         position:
           type: string
           description: Lexicographically sortable string
+    AlbumAssetContributions:
+      type: object
+      minProperties: 1
+      additionalProperties: false
+      properties:
+        create:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/AlbumAssetContribution'
+        remove:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/AlbumAssetPrimaryKeys'
+    AlbumAssetContribution:
+      type: object
+      required:
+        - album_id
+        - asset_id
+      additionalProperties: false
+      properties:
+        album_id:
+          type: string
+          format: uuid
+          description: ID or reference ID.
+        asset_id:
+          type: string
+          format: uuid
+        position:
+          type: string
+          pattern: ^[0-9a-z._-]+$
+          description: Lexicographically sortable string. Assigned by the server when omitted.
+    AlbumAssetPrimaryKeys:
+      type: object
+      required:
+        - album_id
+        - asset_id
+      additionalProperties: false
+      properties:
+        album_id:
+          type: string
+          format: uuid
+          description: ID or reference ID.
+        asset_id:
+          type: string
+          format: uuid
     AlbumPlayStats:
       type: object
       required:
@@ -2726,6 +3083,155 @@ components:
           type: integer
           format: uint8
           nullable: true
+    AlbumTrackContributions:
+      type: object
+      minProperties: 1
+      additionalProperties: false
+      properties:
+        create:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/AlbumTrackContribution'
+        remove:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/AlbumTrackPrimaryKeys'
+    AlbumTrackContribution:
+      type: object
+      required:
+        - album_id
+        - track_id
+      additionalProperties: false
+      properties:
+        album_id:
+          type: string
+          format: uuid
+          description: ID or reference ID.
+        track_id:
+          type: string
+          format: uuid
+          description: ID or reference ID.
+        disc_number:
+          type: integer
+          format: uint8
+          nullable: true
+        track_number:
+          type: integer
+          format: uint8
+          nullable: true
+    AlbumTrackPrimaryKeys:
+      type: object
+      required:
+        - album_id
+        - track_id
+      additionalProperties: false
+      properties:
+        album_id:
+          type: string
+          format: uuid
+          description: ID or reference ID.
+        track_id:
+          type: string
+          format: uuid
+          description: ID or reference ID.
+    AlbumContributions:
+      type: object
+      minProperties: 1
+      additionalProperties: false
+      properties:
+        create:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/AlbumContribution'
+        update:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/AlbumContribution'
+        remove:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            type: string
+            format: uuid
+            description: ID or reference ID.
+        merge:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/AlbumMergeSet'
+    AlbumContribution:
+      type: object
+      required:
+        - album_id
+        - name
+      additionalProperties: false
+      properties:
+        album_id:
+          type: string
+          format: uuid
+          description: ID to be used as reference. All references to this ID will be resolved to the server-assigned ID.
+        name:
+          type: string
+          minLength: 1
+          maxLength: 300
+        release_date:
+          type: string
+          format: date-time
+          nullable: true
+        base_album_id:
+          type: string
+          format: uuid
+          nullable: true
+        musicbrainz_id:
+          type: string
+          format: uuid
+          nullable: true
+        spotify_url:
+          type: string
+          format: uri
+          nullable: true
+        apple_music_url:
+          type: string
+          format: uri
+          nullable: true
+        tidal_url:
+          type: string
+          format: uri
+          nullable: true
+        youtube_music_url:
+          type: string
+          format: uri
+          nullable: true
+    AlbumMergeSet:
+      type: object
+      required:
+        - main
+        - inherit
+      additionalProperties: false
+      properties:
+        main:
+          type: string
+          format: uuid
+          description: ID or reference ID.
+        inherit:
+          type: array
+          minItems: 1
+          maxItems: 100
+          uniqueItems: true
+          items:
+            type: string
+            format: uuid
+            description: IDs or reference IDs.
     Artist:
       type: object
       required:
@@ -2768,6 +3274,38 @@ components:
           type: string
           format: date-time
           nullable: true
+    ArtistAliasContributions:
+      type: object
+      minProperties: 1
+      additionalProperties: false
+      properties:
+        create:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/ArtistAliasContribution'
+        remove:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/ArtistAliasContribution'
+    ArtistAliasContribution:
+      type: object
+      required:
+        - artist_id
+        - alias
+      additionalProperties: false
+      properties:
+        artist_id:
+          type: string
+          format: uuid
+          description: ID or reference ID.
+        alias:
+          type: string
+          minLength: 1
+          maxLength: 200
     ArtistAsset:
       type: object
       required:
@@ -2784,6 +3322,145 @@ components:
         position:
           type: string
           description: Lexicographically sortable string
+    ArtistAssetContributions:
+      type: object
+      minProperties: 1
+      additionalProperties: false
+      properties:
+        create:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/ArtistAssetContribution'
+        remove:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/ArtistAssetPrimaryKeys'
+    ArtistAssetContribution:
+      type: object
+      required:
+        - artist_id
+        - asset_id
+      additionalProperties: false
+      properties:
+        artist_id:
+          type: string
+          format: uuid
+          description: ID or reference ID.
+        asset_id:
+          type: string
+          format: uuid
+        position:
+          type: string
+          pattern: ^[0-9a-z._-]+$
+          description: Lexicographically sortable string. Assigned by the server when omitted.
+    ArtistAssetPrimaryKeys:
+      type: object
+      required:
+        - artist_id
+        - asset_id
+      additionalProperties: false
+      properties:
+        artist_id:
+          type: string
+          format: uuid
+          description: ID or reference ID.
+        asset_id:
+          type: string
+          format: uuid
+    ArtistContributions:
+      type: object
+      minProperties: 1
+      additionalProperties: false
+      properties:
+        create:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/ArtistContribution'
+        update:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/ArtistContribution'
+        remove:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            type: string
+            format: uuid
+            description: Artist ID or reference ID.
+        merge:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/ArtistMergeSet'
+    ArtistContribution:
+      type: object
+      required:
+        - artist_id
+        - name
+      additionalProperties: false
+      properties:
+        artist_id:
+          type: string
+          format: uuid
+          description: ID to be used as reference. All references to this ID will be resolved to the server-assigned ID.
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        bio:
+          type: string
+          maxLength: 5000
+          nullable: true
+        musicbrainz_id:
+          type: string
+          format: uuid
+          nullable: true
+        spotify_url:
+          type: string
+          format: uri
+          nullable: true
+        apple_music_url:
+          type: string
+          format: uri
+          nullable: true
+        tidal_url:
+          type: string
+          format: uri
+          nullable: true
+        youtube_music_url:
+          type: string
+          format: uri
+          nullable: true
+    ArtistMergeSet:
+      type: object
+      required:
+        - main
+        - inherit
+      additionalProperties: false
+      properties:
+        main:
+          type: string
+          format: uuid
+          description: ID or reference ID.
+        inherit:
+          type: array
+          minItems: 1
+          maxItems: 100
+          uniqueItems: true
+          items:
+            type: string
+            format: uuid
+            description: IDs or reference IDs.
     ArtistPlayStatisticsQuery:
       type: object
       properties:
@@ -2910,6 +3587,86 @@ components:
         0=Create
         1=Update
         2=Delete
+    Contribution:
+      type: object
+      required:
+        - contribution_id
+        - status
+        - proposed
+        - created_at
+      properties:
+        contribution_id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+          nullable: true
+          description: Null if the user no longer exists.
+        status:
+          $ref: '#/components/schemas/ContributionStatus'
+        changes:
+          $ref: '#/components/schemas/ContributionChanges'
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+          nullable: true
+    ContributionChanges:
+      type: object
+      minProperties: 1
+      properties:
+        artists:
+          $ref: '#/components/schemas/ArtistContributions'
+        albums:
+          $ref: '#/components/schemas/AlbumContributions'
+        tracks:
+          $ref: '#/components/schemas/TrackContributions'
+        artist_aliases:
+          $ref: '#/components/schemas/ArtistAliasContributions'
+        artist_assets:
+          $ref: '#/components/schemas/ArtistAssetContributions'
+        album_artists:
+          $ref: '#/components/schemas/AlbumArtistContributions'
+        album_assets:
+          $ref: '#/components/schemas/AlbumAssetContributions'
+        album_tracks:
+          $ref: '#/components/schemas/AlbumTrackContributions'
+        track_artists:
+          $ref: '#/components/schemas/TrackArtistContributions'
+    ContributionStatus:
+      type: integer
+      format: uint8
+      enum:
+        - 0
+        - 1
+        - 2
+      description: |
+        0=Pending
+        1=Approved
+        2=Rejected
+    ContributionVote:
+      type: object
+      required:
+        - user_id
+        - contribution_id
+        - vote
+        - created_at
+      properties:
+        user_id:
+          type: string
+          format: uuid
+        contribution_id:
+          type: string
+          format: uuid
+        vote:
+          type: integer
+          format: int8
+        created_at:
+          type: string
+          format: date-time
     Conversation:
       type: object
       required:
@@ -4096,6 +4853,13 @@ components:
         id:
           type: string
           format: uuid
+    ReviewContributionRequest:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          $ref: '#/components/schemas/ContributionStatus'
     SearchIndex:
       type: object
       properties:
@@ -4751,6 +5515,151 @@ components:
         featured:
           type: boolean
           default: false
+    TrackArtistContributions:
+      type: object
+      minProperties: 1
+      additionalProperties: false
+      properties:
+        create:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/TrackArtistContribution'
+        remove:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/TrackArtistPrimaryKeys'
+    TrackArtistContribution:
+      type: object
+      required:
+        - track_id
+        - artist_id
+      additionalProperties: false
+      properties:
+        track_id:
+          type: string
+          format: uuid
+          description: ID or reference ID.
+        artist_id:
+          type: string
+          format: uuid
+          description: ID or reference ID.
+        featured:
+          type: boolean
+          default: false
+    TrackArtistPrimaryKeys:
+      type: object
+      required:
+        - track_id
+        - artist_id
+      additionalProperties: false
+      properties:
+        track_id:
+          type: string
+          format: uuid
+          description: ID or reference ID.
+        artist_id:
+          type: string
+          format: uuid
+          description: ID or reference ID.
+    TrackContributions:
+      type: object
+      minProperties: 1
+      additionalProperties: false
+      properties:
+        create:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/TrackContribution'
+        update:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/TrackContribution'
+        remove:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            type: string
+            format: uuid
+            description: ID or reference ID.
+        merge:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/TrackMergeSet'
+    TrackContribution:
+      type: object
+      required:
+        - track_id
+        - name
+      additionalProperties: false
+      properties:
+        track_id:
+          type: string
+          format: uuid
+          description: ID to be used as reference. All references to this ID will be resolved to the server-assigned ID.
+        name:
+          type: string
+          minLength: 1
+          maxLength: 300
+        seconds:
+          type: integer
+          format: uint16
+          nullable: true
+        lyrics_id:
+          type: string
+          format: uuid
+          nullable: true
+          description: ID or reference ID.
+        musicbrainz_id:
+          type: string
+          format: uuid
+          nullable: true
+        spotify_url:
+          type: string
+          format: uri
+          nullable: true
+        apple_music_url:
+          type: string
+          format: uri
+          nullable: true
+        tidal_url:
+          type: string
+          format: uri
+          nullable: true
+        youtube_music_url:
+          type: string
+          format: uri
+          nullable: true
+    TrackMergeSet:
+      type: object
+      required:
+        - main
+        - inherit
+      additionalProperties: false
+      properties:
+        main:
+          type: string
+          format: uuid
+          description: ID or reference ID.
+        inherit:
+          type: array
+          minItems: 1
+          maxItems: 100
+          uniqueItems: true
+          items:
+            type: string
+            format: uuid
+            description: IDs or reference IDs.
     TrackDetails:
       type: object
       required:
@@ -4917,6 +5826,17 @@ components:
         1=Friends: visible to the user's friends
         2=BestFriends: visible to the user's best friends
         3=Private: visible to only the user
+    VoteContributionRequest:
+      type: object
+      required:
+        - vote
+      properties:
+        vote:
+          type: integer
+          format: int8
+          enum:
+            - -1
+            - 1
   securitySchemes:
     CookieAuth:
       type: apiKey

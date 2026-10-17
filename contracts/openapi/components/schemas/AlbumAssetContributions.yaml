@@ -1,0 +1,51 @@
+AlbumAssetContributions:
+  type: object
+  minProperties: 1
+  additionalProperties: false
+  properties:
+    create:
+      type: array
+      maxItems: 100
+      uniqueItems: true
+      items:
+        $ref: "#/components/schemas/AlbumAssetContribution"
+    remove:
+      type: array
+      maxItems: 100
+      uniqueItems: true
+      items:
+        $ref: "#/components/schemas/AlbumAssetPrimaryKeys"
+
+AlbumAssetContribution:
+  type: object
+  required:
+    - album_id
+    - asset_id
+  additionalProperties: false
+  properties:
+    album_id:
+      type: string
+      format: uuid
+      description: ID or reference ID.
+    asset_id:
+      type: string
+      format: uuid
+    position:
+      type: string
+      pattern: "^[0-9a-z._-]+$"
+      description: Lexicographically sortable string. Assigned by the server when omitted.
+
+AlbumAssetPrimaryKeys:
+  type: object
+  required:
+    - album_id
+    - asset_id
+  additionalProperties: false
+  properties:
+    album_id:
+      type: string
+      format: uuid
+      description: ID or reference ID.
+    asset_id:
+      type: string
+      format: uuid

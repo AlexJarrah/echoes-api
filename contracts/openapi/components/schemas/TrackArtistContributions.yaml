@@ -1,0 +1,52 @@
+TrackArtistContributions:
+  type: object
+  minProperties: 1
+  additionalProperties: false
+  properties:
+    create:
+      type: array
+      maxItems: 100
+      uniqueItems: true
+      items:
+        $ref: "#/components/schemas/TrackArtistContribution"
+    remove:
+      type: array
+      maxItems: 100
+      uniqueItems: true
+      items:
+        $ref: "#/components/schemas/TrackArtistPrimaryKeys"
+
+TrackArtistContribution:
+  type: object
+  required:
+    - track_id
+    - artist_id
+  additionalProperties: false
+  properties:
+    track_id:
+      type: string
+      format: uuid
+      description: ID or reference ID.
+    artist_id:
+      type: string
+      format: uuid
+      description: ID or reference ID.
+    featured:
+      type: boolean
+      default: false
+
+TrackArtistPrimaryKeys:
+  type: object
+  required:
+    - track_id
+    - artist_id
+  additionalProperties: false
+  properties:
+    track_id:
+      type: string
+      format: uuid
+      description: ID or reference ID.
+    artist_id:
+      type: string
+      format: uuid
+      description: ID or reference ID.

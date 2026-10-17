@@ -125,3 +125,11 @@ func (s *TrackArtist) setDefaults() {
 		s.Featured.SetTo(val)
 	}
 }
+
+// setDefaults set default value of fields.
+func (s *TrackArtistContribution) setDefaults() {
+	{
+		val := bool(false)
+		s.Featured.SetTo(val)
+	}
+}

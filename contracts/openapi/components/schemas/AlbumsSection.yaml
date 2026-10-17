@@ -1,0 +1,96 @@
+AlbumContributions:
+  type: object
+  minProperties: 1
+  additionalProperties: false
+  properties:
+    create:
+      type: array
+      maxItems: 100
+      uniqueItems: true
+      items:
+        $ref: "#/components/schemas/AlbumContribution"
+    update:
+      type: array
+      maxItems: 100
+      uniqueItems: true
+      items:
+        $ref: "#/components/schemas/AlbumContribution"
+    remove:
+      type: array
+      maxItems: 100
+      uniqueItems: true
+      items:
+        type: string
+        format: uuid
+        description: ID or reference ID.
+    merge:
+      type: array
+      maxItems: 100
+      uniqueItems: true
+      items:
+        $ref: "#/components/schemas/AlbumMergeSet"
+
+AlbumContribution:
+  type: object
+  required:
+    - album_id
+    - name
+  additionalProperties: false
+  properties:
+    album_id:
+      type: string
+      format: uuid
+      description: ID to be used as reference. All references to this ID will be resolved to the server-assigned ID.
+    name:
+      type: string
+      minLength: 1
+      maxLength: 300
+    release_date:
+      type: string
+      format: date-time
+      nullable: true
+    base_album_id:
+      type: string
+      format: uuid
+      nullable: true
+    musicbrainz_id:
+      type: string
+      format: uuid
+      nullable: true
+    spotify_url:
+      type: string
+      format: uri
+      nullable: true
+    apple_music_url:
+      type: string
+      format: uri
+      nullable: true
+    tidal_url:
+      type: string
+      format: uri
+      nullable: true
+    youtube_music_url:
+      type: string
+      format: uri
+      nullable: true
+
+AlbumMergeSet:
+  type: object
+  required:
+    - main
+    - inherit
+  additionalProperties: false
+  properties:
+    main:
+      type: string
+      format: uuid
+      description: ID or reference ID.
+    inherit:
+      type: array
+      minItems: 1
+      maxItems: 100
+      uniqueItems: true
+      items:
+        type: string
+        format: uuid
+        description: IDs or reference IDs.

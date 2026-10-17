@@ -154,6 +154,78 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/contributions/{contribution_id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Review a contribution */
+        patch: operations["reviewContribution"];
+        trace?: never;
+    };
+    "/api/contributions/{contribution_id}/votes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get all contribution votes */
+        get: operations["getContributionVotes"];
+        /** Vote on a contribution */
+        put: operations["voteContribution"];
+        post?: never;
+        /** Remove vote from a contribution */
+        delete: operations["removeContributionVote"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/contributions/{contribution_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get a contribution */
+        get: operations["getContribution"];
+        put?: never;
+        post?: never;
+        /** Delete a pending contribution */
+        delete: operations["deleteContribution"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/contributions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List contributions */
+        get: operations["getContributions"];
+        put?: never;
+        /** Propose a contribution */
+        post: operations["proposeContribution"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/conversations/{conversation_id}/messages/{message_id}/reactions/{emoji}": {
         parameters: {
             query?: never;
@@ -1164,6 +1236,22 @@ export interface components {
             /** Format: uuid */
             artist_id: string;
         };
+        AlbumArtistContributions: {
+            create?: components["schemas"]["AlbumArtistContribution"][];
+            remove?: components["schemas"]["AlbumArtistContribution"][];
+        };
+        AlbumArtistContribution: {
+            /**
+             * Format: uuid
+             * @description ID or reference ID.
+             */
+            album_id: string;
+            /**
+             * Format: uuid
+             * @description ID or reference ID.
+             */
+            artist_id: string;
+        };
         AlbumAsset: {
             /** Format: uuid */
             album_id: string;
@@ -1171,6 +1259,30 @@ export interface components {
             asset_id: string;
             /** @description Lexicographically sortable string */
             position: string;
+        };
+        AlbumAssetContributions: {
+            create?: components["schemas"]["AlbumAssetContribution"][];
+            remove?: components["schemas"]["AlbumAssetPrimaryKeys"][];
+        };
+        AlbumAssetContribution: {
+            /**
+             * Format: uuid
+             * @description ID or reference ID.
+             */
+            album_id: string;
+            /** Format: uuid */
+            asset_id: string;
+            /** @description Lexicographically sortable string. Assigned by the server when omitted. */
+            position?: string;
+        };
+        AlbumAssetPrimaryKeys: {
+            /**
+             * Format: uuid
+             * @description ID or reference ID.
+             */
+            album_id: string;
+            /** Format: uuid */
+            asset_id: string;
         };
         AlbumPlayStats: {
             album: components["schemas"]["Album"];
@@ -1190,6 +1302,74 @@ export interface components {
             /** Format: uint8 */
             track_number?: number | null;
         };
+        AlbumTrackContributions: {
+            create?: components["schemas"]["AlbumTrackContribution"][];
+            remove?: components["schemas"]["AlbumTrackPrimaryKeys"][];
+        };
+        AlbumTrackContribution: {
+            /**
+             * Format: uuid
+             * @description ID or reference ID.
+             */
+            album_id: string;
+            /**
+             * Format: uuid
+             * @description ID or reference ID.
+             */
+            track_id: string;
+            /** Format: uint8 */
+            disc_number?: number | null;
+            /** Format: uint8 */
+            track_number?: number | null;
+        };
+        AlbumTrackPrimaryKeys: {
+            /**
+             * Format: uuid
+             * @description ID or reference ID.
+             */
+            album_id: string;
+            /**
+             * Format: uuid
+             * @description ID or reference ID.
+             */
+            track_id: string;
+        };
+        AlbumContributions: {
+            create?: components["schemas"]["AlbumContribution"][];
+            update?: components["schemas"]["AlbumContribution"][];
+            remove?: string[];
+            merge?: components["schemas"]["AlbumMergeSet"][];
+        };
+        AlbumContribution: {
+            /**
+             * Format: uuid
+             * @description ID to be used as reference. All references to this ID will be resolved to the server-assigned ID.
+             */
+            album_id: string;
+            name: string;
+            /** Format: date-time */
+            release_date?: string | null;
+            /** Format: uuid */
+            base_album_id?: string | null;
+            /** Format: uuid */
+            musicbrainz_id?: string | null;
+            /** Format: uri */
+            spotify_url?: string | null;
+            /** Format: uri */
+            apple_music_url?: string | null;
+            /** Format: uri */
+            tidal_url?: string | null;
+            /** Format: uri */
+            youtube_music_url?: string | null;
+        };
+        AlbumMergeSet: {
+            /**
+             * Format: uuid
+             * @description ID or reference ID.
+             */
+            main: string;
+            inherit: string[];
+        };
         Artist: {
             /** Format: uuid */
             artist_id: string;
@@ -1208,6 +1388,18 @@ export interface components {
             /** Format: date-time */
             updated_at?: string | null;
         };
+        ArtistAliasContributions: {
+            create?: components["schemas"]["ArtistAliasContribution"][];
+            remove?: components["schemas"]["ArtistAliasContribution"][];
+        };
+        ArtistAliasContribution: {
+            /**
+             * Format: uuid
+             * @description ID or reference ID.
+             */
+            artist_id: string;
+            alias: string;
+        };
         ArtistAsset: {
             /** Format: uuid */
             artist_id: string;
@@ -1215,6 +1407,63 @@ export interface components {
             asset_id: string;
             /** @description Lexicographically sortable string */
             position: string;
+        };
+        ArtistAssetContributions: {
+            create?: components["schemas"]["ArtistAssetContribution"][];
+            remove?: components["schemas"]["ArtistAssetPrimaryKeys"][];
+        };
+        ArtistAssetContribution: {
+            /**
+             * Format: uuid
+             * @description ID or reference ID.
+             */
+            artist_id: string;
+            /** Format: uuid */
+            asset_id: string;
+            /** @description Lexicographically sortable string. Assigned by the server when omitted. */
+            position?: string;
+        };
+        ArtistAssetPrimaryKeys: {
+            /**
+             * Format: uuid
+             * @description ID or reference ID.
+             */
+            artist_id: string;
+            /** Format: uuid */
+            asset_id: string;
+        };
+        ArtistContributions: {
+            create?: components["schemas"]["ArtistContribution"][];
+            update?: components["schemas"]["ArtistContribution"][];
+            remove?: string[];
+            merge?: components["schemas"]["ArtistMergeSet"][];
+        };
+        ArtistContribution: {
+            /**
+             * Format: uuid
+             * @description ID to be used as reference. All references to this ID will be resolved to the server-assigned ID.
+             */
+            artist_id: string;
+            name: string;
+            bio?: string | null;
+            /** Format: uuid */
+            musicbrainz_id?: string | null;
+            /** Format: uri */
+            spotify_url?: string | null;
+            /** Format: uri */
+            apple_music_url?: string | null;
+            /** Format: uri */
+            tidal_url?: string | null;
+            /** Format: uri */
+            youtube_music_url?: string | null;
+        };
+        ArtistMergeSet: {
+            /**
+             * Format: uuid
+             * @description ID or reference ID.
+             */
+            main: string;
+            inherit: string[];
         };
         ArtistPlayStatisticsQuery: {
             /**
@@ -1295,6 +1544,50 @@ export interface components {
          * @enum {integer}
          */
         ChangeOperation: 0 | 1 | 2;
+        Contribution: {
+            /** Format: uuid */
+            contribution_id: string;
+            /**
+             * Format: uuid
+             * @description Null if the user no longer exists.
+             */
+            user_id?: string | null;
+            status: components["schemas"]["ContributionStatus"];
+            changes?: components["schemas"]["ContributionChanges"];
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at?: string | null;
+        };
+        ContributionChanges: {
+            artists?: components["schemas"]["ArtistContributions"];
+            albums?: components["schemas"]["AlbumContributions"];
+            tracks?: components["schemas"]["TrackContributions"];
+            artist_aliases?: components["schemas"]["ArtistAliasContributions"];
+            artist_assets?: components["schemas"]["ArtistAssetContributions"];
+            album_artists?: components["schemas"]["AlbumArtistContributions"];
+            album_assets?: components["schemas"]["AlbumAssetContributions"];
+            album_tracks?: components["schemas"]["AlbumTrackContributions"];
+            track_artists?: components["schemas"]["TrackArtistContributions"];
+        };
+        /**
+         * Format: uint8
+         * @description 0=Pending
+         *     1=Approved
+         *     2=Rejected
+         * @enum {integer}
+         */
+        ContributionStatus: 0 | 1 | 2;
+        ContributionVote: {
+            /** Format: uuid */
+            user_id: string;
+            /** Format: uuid */
+            contribution_id: string;
+            /** Format: int8 */
+            vote: number;
+            /** Format: date-time */
+            created_at: string;
+        };
         Conversation: {
             /** Format: uuid */
             conversation_id: string;
@@ -1918,6 +2211,9 @@ export interface components {
             /** Format: uuid */
             id: string;
         };
+        ReviewContributionRequest: {
+            status: components["schemas"]["ContributionStatus"];
+        };
         SearchIndex: {
             artists?: components["schemas"]["SearchIndexArtist"][];
             albums?: components["schemas"]["SearchIndexAlbum"][];
@@ -2251,6 +2547,75 @@ export interface components {
             /** @default false */
             featured: boolean;
         };
+        TrackArtistContributions: {
+            create?: components["schemas"]["TrackArtistContribution"][];
+            remove?: components["schemas"]["TrackArtistPrimaryKeys"][];
+        };
+        TrackArtistContribution: {
+            /**
+             * Format: uuid
+             * @description ID or reference ID.
+             */
+            track_id: string;
+            /**
+             * Format: uuid
+             * @description ID or reference ID.
+             */
+            artist_id: string;
+            /** @default false */
+            featured: boolean;
+        };
+        TrackArtistPrimaryKeys: {
+            /**
+             * Format: uuid
+             * @description ID or reference ID.
+             */
+            track_id: string;
+            /**
+             * Format: uuid
+             * @description ID or reference ID.
+             */
+            artist_id: string;
+        };
+        TrackContributions: {
+            create?: components["schemas"]["TrackContribution"][];
+            update?: components["schemas"]["TrackContribution"][];
+            remove?: string[];
+            merge?: components["schemas"]["TrackMergeSet"][];
+        };
+        TrackContribution: {
+            /**
+             * Format: uuid
+             * @description ID to be used as reference. All references to this ID will be resolved to the server-assigned ID.
+             */
+            track_id: string;
+            name: string;
+            /** Format: uint16 */
+            seconds?: number | null;
+            /**
+             * Format: uuid
+             * @description ID or reference ID.
+             */
+            lyrics_id?: string | null;
+            /** Format: uuid */
+            musicbrainz_id?: string | null;
+            /** Format: uri */
+            spotify_url?: string | null;
+            /** Format: uri */
+            apple_music_url?: string | null;
+            /** Format: uri */
+            tidal_url?: string | null;
+            /** Format: uri */
+            youtube_music_url?: string | null;
+        };
+        TrackMergeSet: {
+            /**
+             * Format: uuid
+             * @description ID or reference ID.
+             */
+            main: string;
+            inherit: string[];
+        };
         TrackDetails: {
             track: components["schemas"]["Track"];
             artists: components["schemas"]["Artist"][];
@@ -2322,6 +2687,13 @@ export interface components {
          * @enum {integer}
          */
         Visibility: 0 | 1 | 2 | 3;
+        VoteContributionRequest: {
+            /**
+             * Format: int8
+             * @enum {integer}
+             */
+            vote: -1 | 1;
+        };
     };
     responses: {
         /** @description Bad request */
@@ -2753,6 +3125,217 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    reviewContribution: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contribution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewContributionRequest"];
+            };
+        };
+        responses: {
+            /** @description Contribution reviewed successfully */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Contribution"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    getContributionVotes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contribution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Votes retrieved successfully */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContributionVote"][];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    voteContribution: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contribution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VoteContributionRequest"];
+            };
+        };
+        responses: {
+            /** @description Vote recorded successfully */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContributionVote"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    removeContributionVote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contribution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: components["responses"]["NoContent"];
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    getContribution: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contribution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Contribution retrieved successfully */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Contribution"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    deleteContribution: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contribution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: components["responses"]["NoContent"];
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    getContributions: {
+        parameters: {
+            query?: {
+                /** @description Filter by author */
+                user_id?: string;
+                /** @description Filter by entity involvement */
+                entity_id?: string;
+                /** @description Filter by status */
+                status?: components["schemas"]["ContributionStatus"];
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Contributions retrieved successfully */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Contribution"][];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    proposeContribution: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ContributionChanges"];
+            };
+        };
+        responses: {
+            /** @description Contribution proposed successfully */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Contribution"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            409: components["responses"]["Conflict"];
             500: components["responses"]["InternalServerError"];
         };
     };

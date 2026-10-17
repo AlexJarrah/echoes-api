@@ -1,0 +1,57 @@
+AlbumTrackContributions:
+  type: object
+  minProperties: 1
+  additionalProperties: false
+  properties:
+    create:
+      type: array
+      maxItems: 100
+      uniqueItems: true
+      items:
+        $ref: "#/components/schemas/AlbumTrackContribution"
+    remove:
+      type: array
+      maxItems: 100
+      uniqueItems: true
+      items:
+        $ref: "#/components/schemas/AlbumTrackPrimaryKeys"
+
+AlbumTrackContribution:
+  type: object
+  required:
+    - album_id
+    - track_id
+  additionalProperties: false
+  properties:
+    album_id:
+      type: string
+      format: uuid
+      description: ID or reference ID.
+    track_id:
+      type: string
+      format: uuid
+      description: ID or reference ID.
+    disc_number:
+      type: integer
+      format: uint8
+      nullable: true
+    track_number:
+      type: integer
+      format: uint8
+      nullable: true
+
+AlbumTrackPrimaryKeys:
+  type: object
+  required:
+    - album_id
+    - track_id
+  additionalProperties: false
+  properties:
+    album_id:
+      type: string
+      format: uuid
+      description: ID or reference ID.
+    track_id:
+      type: string
+      format: uuid
+      description: ID or reference ID.
