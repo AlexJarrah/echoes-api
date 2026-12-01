@@ -7,10 +7,10 @@ import (
 	"net/url"
 	"strconv"
 	"time"
+	"uuid"
 
 	"github.com/go-faster/errors"
 	"github.com/go-faster/jx"
-	"github.com/google/uuid"
 	"github.com/ogen-go/ogen/json"
 	"github.com/ogen-go/ogen/validate"
 )
@@ -620,7 +620,7 @@ func (s *AddPlaylistTracksRequestItem) Encode(e *jx.Encoder) {
 func (s *AddPlaylistTracksRequestItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("track_id")
-		json.EncodeUUID(e, s.TrackID)
+		json.EncodeUUIDOf(e, s.TrackID)
 	}
 	{
 		e.FieldStart("position")
@@ -645,7 +645,7 @@ func (s *AddPlaylistTracksRequestItem) Decode(d *jx.Decoder) error {
 		case "track_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.TrackID = v
 				if err != nil {
 					return err
@@ -1075,7 +1075,7 @@ func (s *Album) Encode(e *jx.Encoder) {
 func (s *Album) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("album_id")
-		json.EncodeUUID(e, s.AlbumID)
+		json.EncodeUUIDOf(e, s.AlbumID)
 	}
 	{
 		if s.UserID.Set {
@@ -1168,7 +1168,7 @@ func (s *Album) Decode(d *jx.Decoder) error {
 		case "album_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.AlbumID = v
 				if err != nil {
 					return err
@@ -1359,11 +1359,11 @@ func (s *AlbumArtist) Encode(e *jx.Encoder) {
 func (s *AlbumArtist) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("album_id")
-		json.EncodeUUID(e, s.AlbumID)
+		json.EncodeUUIDOf(e, s.AlbumID)
 	}
 	{
 		e.FieldStart("artist_id")
-		json.EncodeUUID(e, s.ArtistID)
+		json.EncodeUUIDOf(e, s.ArtistID)
 	}
 }
 
@@ -1384,7 +1384,7 @@ func (s *AlbumArtist) Decode(d *jx.Decoder) error {
 		case "album_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.AlbumID = v
 				if err != nil {
 					return err
@@ -1396,7 +1396,7 @@ func (s *AlbumArtist) Decode(d *jx.Decoder) error {
 		case "artist_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ArtistID = v
 				if err != nil {
 					return err
@@ -1472,11 +1472,11 @@ func (s *AlbumArtistContribution) Encode(e *jx.Encoder) {
 func (s *AlbumArtistContribution) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("album_id")
-		json.EncodeUUID(e, s.AlbumID)
+		json.EncodeUUIDOf(e, s.AlbumID)
 	}
 	{
 		e.FieldStart("artist_id")
-		json.EncodeUUID(e, s.ArtistID)
+		json.EncodeUUIDOf(e, s.ArtistID)
 	}
 }
 
@@ -1497,7 +1497,7 @@ func (s *AlbumArtistContribution) Decode(d *jx.Decoder) error {
 		case "album_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.AlbumID = v
 				if err != nil {
 					return err
@@ -1509,7 +1509,7 @@ func (s *AlbumArtistContribution) Decode(d *jx.Decoder) error {
 		case "artist_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ArtistID = v
 				if err != nil {
 					return err
@@ -1698,11 +1698,11 @@ func (s *AlbumAsset) Encode(e *jx.Encoder) {
 func (s *AlbumAsset) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("album_id")
-		json.EncodeUUID(e, s.AlbumID)
+		json.EncodeUUIDOf(e, s.AlbumID)
 	}
 	{
 		e.FieldStart("asset_id")
-		json.EncodeUUID(e, s.AssetID)
+		json.EncodeUUIDOf(e, s.AssetID)
 	}
 	{
 		e.FieldStart("position")
@@ -1728,7 +1728,7 @@ func (s *AlbumAsset) Decode(d *jx.Decoder) error {
 		case "album_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.AlbumID = v
 				if err != nil {
 					return err
@@ -1740,7 +1740,7 @@ func (s *AlbumAsset) Decode(d *jx.Decoder) error {
 		case "asset_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.AssetID = v
 				if err != nil {
 					return err
@@ -1828,11 +1828,11 @@ func (s *AlbumAssetContribution) Encode(e *jx.Encoder) {
 func (s *AlbumAssetContribution) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("album_id")
-		json.EncodeUUID(e, s.AlbumID)
+		json.EncodeUUIDOf(e, s.AlbumID)
 	}
 	{
 		e.FieldStart("asset_id")
-		json.EncodeUUID(e, s.AssetID)
+		json.EncodeUUIDOf(e, s.AssetID)
 	}
 	{
 		if s.Position.Set {
@@ -1860,7 +1860,7 @@ func (s *AlbumAssetContribution) Decode(d *jx.Decoder) error {
 		case "album_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.AlbumID = v
 				if err != nil {
 					return err
@@ -1872,7 +1872,7 @@ func (s *AlbumAssetContribution) Decode(d *jx.Decoder) error {
 		case "asset_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.AssetID = v
 				if err != nil {
 					return err
@@ -2071,11 +2071,11 @@ func (s *AlbumAssetPrimaryKeys) Encode(e *jx.Encoder) {
 func (s *AlbumAssetPrimaryKeys) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("album_id")
-		json.EncodeUUID(e, s.AlbumID)
+		json.EncodeUUIDOf(e, s.AlbumID)
 	}
 	{
 		e.FieldStart("asset_id")
-		json.EncodeUUID(e, s.AssetID)
+		json.EncodeUUIDOf(e, s.AssetID)
 	}
 }
 
@@ -2096,7 +2096,7 @@ func (s *AlbumAssetPrimaryKeys) Decode(d *jx.Decoder) error {
 		case "album_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.AlbumID = v
 				if err != nil {
 					return err
@@ -2108,7 +2108,7 @@ func (s *AlbumAssetPrimaryKeys) Decode(d *jx.Decoder) error {
 		case "asset_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.AssetID = v
 				if err != nil {
 					return err
@@ -2184,7 +2184,7 @@ func (s *AlbumContribution) Encode(e *jx.Encoder) {
 func (s *AlbumContribution) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("album_id")
-		json.EncodeUUID(e, s.AlbumID)
+		json.EncodeUUIDOf(e, s.AlbumID)
 	}
 	{
 		e.FieldStart("name")
@@ -2258,7 +2258,7 @@ func (s *AlbumContribution) Decode(d *jx.Decoder) error {
 		case "album_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.AlbumID = v
 				if err != nil {
 					return err
@@ -2440,7 +2440,7 @@ func (s *AlbumContributions) encodeFields(e *jx.Encoder) {
 			e.FieldStart("remove")
 			e.ArrStart()
 			for _, elem := range s.Remove {
-				json.EncodeUUID(e, elem)
+				json.EncodeUUIDOf(e, elem)
 			}
 			e.ArrEnd()
 		}
@@ -2513,7 +2513,7 @@ func (s *AlbumContributions) Decode(d *jx.Decoder) error {
 				s.Remove = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -2588,13 +2588,13 @@ func (s *AlbumMergeSet) Encode(e *jx.Encoder) {
 func (s *AlbumMergeSet) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("main")
-		json.EncodeUUID(e, s.Main)
+		json.EncodeUUIDOf(e, s.Main)
 	}
 	{
 		e.FieldStart("inherit")
 		e.ArrStart()
 		for _, elem := range s.Inherit {
-			json.EncodeUUID(e, elem)
+			json.EncodeUUIDOf(e, elem)
 		}
 		e.ArrEnd()
 	}
@@ -2617,7 +2617,7 @@ func (s *AlbumMergeSet) Decode(d *jx.Decoder) error {
 		case "main":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.Main = v
 				if err != nil {
 					return err
@@ -2632,7 +2632,7 @@ func (s *AlbumMergeSet) Decode(d *jx.Decoder) error {
 				s.Inherit = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -2868,11 +2868,11 @@ func (s *AlbumTrack) Encode(e *jx.Encoder) {
 func (s *AlbumTrack) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("album_id")
-		json.EncodeUUID(e, s.AlbumID)
+		json.EncodeUUIDOf(e, s.AlbumID)
 	}
 	{
 		e.FieldStart("track_id")
-		json.EncodeUUID(e, s.TrackID)
+		json.EncodeUUIDOf(e, s.TrackID)
 	}
 	{
 		if s.DiscNumber.Set {
@@ -2907,7 +2907,7 @@ func (s *AlbumTrack) Decode(d *jx.Decoder) error {
 		case "album_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.AlbumID = v
 				if err != nil {
 					return err
@@ -2919,7 +2919,7 @@ func (s *AlbumTrack) Decode(d *jx.Decoder) error {
 		case "track_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.TrackID = v
 				if err != nil {
 					return err
@@ -3015,11 +3015,11 @@ func (s *AlbumTrackContribution) Encode(e *jx.Encoder) {
 func (s *AlbumTrackContribution) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("album_id")
-		json.EncodeUUID(e, s.AlbumID)
+		json.EncodeUUIDOf(e, s.AlbumID)
 	}
 	{
 		e.FieldStart("track_id")
-		json.EncodeUUID(e, s.TrackID)
+		json.EncodeUUIDOf(e, s.TrackID)
 	}
 	{
 		if s.DiscNumber.Set {
@@ -3054,7 +3054,7 @@ func (s *AlbumTrackContribution) Decode(d *jx.Decoder) error {
 		case "album_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.AlbumID = v
 				if err != nil {
 					return err
@@ -3066,7 +3066,7 @@ func (s *AlbumTrackContribution) Decode(d *jx.Decoder) error {
 		case "track_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.TrackID = v
 				if err != nil {
 					return err
@@ -3275,11 +3275,11 @@ func (s *AlbumTrackPrimaryKeys) Encode(e *jx.Encoder) {
 func (s *AlbumTrackPrimaryKeys) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("album_id")
-		json.EncodeUUID(e, s.AlbumID)
+		json.EncodeUUIDOf(e, s.AlbumID)
 	}
 	{
 		e.FieldStart("track_id")
-		json.EncodeUUID(e, s.TrackID)
+		json.EncodeUUIDOf(e, s.TrackID)
 	}
 }
 
@@ -3300,7 +3300,7 @@ func (s *AlbumTrackPrimaryKeys) Decode(d *jx.Decoder) error {
 		case "album_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.AlbumID = v
 				if err != nil {
 					return err
@@ -3312,7 +3312,7 @@ func (s *AlbumTrackPrimaryKeys) Decode(d *jx.Decoder) error {
 		case "track_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.TrackID = v
 				if err != nil {
 					return err
@@ -3388,7 +3388,7 @@ func (s *Artist) Encode(e *jx.Encoder) {
 func (s *Artist) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("artist_id")
-		json.EncodeUUID(e, s.ArtistID)
+		json.EncodeUUIDOf(e, s.ArtistID)
 	}
 	{
 		if s.UserID.Set {
@@ -3474,7 +3474,7 @@ func (s *Artist) Decode(d *jx.Decoder) error {
 		case "artist_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ArtistID = v
 				if err != nil {
 					return err
@@ -3655,7 +3655,7 @@ func (s *ArtistAliasContribution) Encode(e *jx.Encoder) {
 func (s *ArtistAliasContribution) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("artist_id")
-		json.EncodeUUID(e, s.ArtistID)
+		json.EncodeUUIDOf(e, s.ArtistID)
 	}
 	{
 		e.FieldStart("alias")
@@ -3680,7 +3680,7 @@ func (s *ArtistAliasContribution) Decode(d *jx.Decoder) error {
 		case "artist_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ArtistID = v
 				if err != nil {
 					return err
@@ -3881,11 +3881,11 @@ func (s *ArtistAsset) Encode(e *jx.Encoder) {
 func (s *ArtistAsset) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("artist_id")
-		json.EncodeUUID(e, s.ArtistID)
+		json.EncodeUUIDOf(e, s.ArtistID)
 	}
 	{
 		e.FieldStart("asset_id")
-		json.EncodeUUID(e, s.AssetID)
+		json.EncodeUUIDOf(e, s.AssetID)
 	}
 	{
 		e.FieldStart("position")
@@ -3911,7 +3911,7 @@ func (s *ArtistAsset) Decode(d *jx.Decoder) error {
 		case "artist_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ArtistID = v
 				if err != nil {
 					return err
@@ -3923,7 +3923,7 @@ func (s *ArtistAsset) Decode(d *jx.Decoder) error {
 		case "asset_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.AssetID = v
 				if err != nil {
 					return err
@@ -4011,11 +4011,11 @@ func (s *ArtistAssetContribution) Encode(e *jx.Encoder) {
 func (s *ArtistAssetContribution) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("artist_id")
-		json.EncodeUUID(e, s.ArtistID)
+		json.EncodeUUIDOf(e, s.ArtistID)
 	}
 	{
 		e.FieldStart("asset_id")
-		json.EncodeUUID(e, s.AssetID)
+		json.EncodeUUIDOf(e, s.AssetID)
 	}
 	{
 		if s.Position.Set {
@@ -4043,7 +4043,7 @@ func (s *ArtistAssetContribution) Decode(d *jx.Decoder) error {
 		case "artist_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ArtistID = v
 				if err != nil {
 					return err
@@ -4055,7 +4055,7 @@ func (s *ArtistAssetContribution) Decode(d *jx.Decoder) error {
 		case "asset_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.AssetID = v
 				if err != nil {
 					return err
@@ -4254,11 +4254,11 @@ func (s *ArtistAssetPrimaryKeys) Encode(e *jx.Encoder) {
 func (s *ArtistAssetPrimaryKeys) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("artist_id")
-		json.EncodeUUID(e, s.ArtistID)
+		json.EncodeUUIDOf(e, s.ArtistID)
 	}
 	{
 		e.FieldStart("asset_id")
-		json.EncodeUUID(e, s.AssetID)
+		json.EncodeUUIDOf(e, s.AssetID)
 	}
 }
 
@@ -4279,7 +4279,7 @@ func (s *ArtistAssetPrimaryKeys) Decode(d *jx.Decoder) error {
 		case "artist_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ArtistID = v
 				if err != nil {
 					return err
@@ -4291,7 +4291,7 @@ func (s *ArtistAssetPrimaryKeys) Decode(d *jx.Decoder) error {
 		case "asset_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.AssetID = v
 				if err != nil {
 					return err
@@ -4367,7 +4367,7 @@ func (s *ArtistContribution) Encode(e *jx.Encoder) {
 func (s *ArtistContribution) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("artist_id")
-		json.EncodeUUID(e, s.ArtistID)
+		json.EncodeUUIDOf(e, s.ArtistID)
 	}
 	{
 		e.FieldStart("name")
@@ -4434,7 +4434,7 @@ func (s *ArtistContribution) Decode(d *jx.Decoder) error {
 		case "artist_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ArtistID = v
 				if err != nil {
 					return err
@@ -4605,7 +4605,7 @@ func (s *ArtistContributions) encodeFields(e *jx.Encoder) {
 			e.FieldStart("remove")
 			e.ArrStart()
 			for _, elem := range s.Remove {
-				json.EncodeUUID(e, elem)
+				json.EncodeUUIDOf(e, elem)
 			}
 			e.ArrEnd()
 		}
@@ -4678,7 +4678,7 @@ func (s *ArtistContributions) Decode(d *jx.Decoder) error {
 				s.Remove = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -4753,13 +4753,13 @@ func (s *ArtistMergeSet) Encode(e *jx.Encoder) {
 func (s *ArtistMergeSet) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("main")
-		json.EncodeUUID(e, s.Main)
+		json.EncodeUUIDOf(e, s.Main)
 	}
 	{
 		e.FieldStart("inherit")
 		e.ArrStart()
 		for _, elem := range s.Inherit {
-			json.EncodeUUID(e, elem)
+			json.EncodeUUIDOf(e, elem)
 		}
 		e.ArrEnd()
 	}
@@ -4782,7 +4782,7 @@ func (s *ArtistMergeSet) Decode(d *jx.Decoder) error {
 		case "main":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.Main = v
 				if err != nil {
 					return err
@@ -4797,7 +4797,7 @@ func (s *ArtistMergeSet) Decode(d *jx.Decoder) error {
 				s.Inherit = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -5182,7 +5182,7 @@ func (s *Asset) Encode(e *jx.Encoder) {
 func (s *Asset) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("asset_id")
-		json.EncodeUUID(e, s.AssetID)
+		json.EncodeUUIDOf(e, s.AssetID)
 	}
 	{
 		e.FieldStart("mime_type")
@@ -5219,7 +5219,7 @@ func (s *Asset) Decode(d *jx.Decoder) error {
 		case "asset_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.AssetID = v
 				if err != nil {
 					return err
@@ -5329,7 +5329,7 @@ func (s *BestFriendActionRequest) Encode(e *jx.Encoder) {
 func (s *BestFriendActionRequest) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("id")
-		json.EncodeUUID(e, s.ID)
+		json.EncodeUUIDOf(e, s.ID)
 	}
 	{
 		e.FieldStart("best_friend")
@@ -5354,7 +5354,7 @@ func (s *BestFriendActionRequest) Decode(d *jx.Decoder) error {
 		case "id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ID = v
 				if err != nil {
 					return err
@@ -5442,7 +5442,7 @@ func (s *BlockedActionRequest) Encode(e *jx.Encoder) {
 func (s *BlockedActionRequest) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("id")
-		json.EncodeUUID(e, s.ID)
+		json.EncodeUUIDOf(e, s.ID)
 	}
 	{
 		e.FieldStart("blocked")
@@ -5467,7 +5467,7 @@ func (s *BlockedActionRequest) Decode(d *jx.Decoder) error {
 		case "id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ID = v
 				if err != nil {
 					return err
@@ -5749,7 +5749,7 @@ func (s *Contribution) Encode(e *jx.Encoder) {
 func (s *Contribution) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("contribution_id")
-		json.EncodeUUID(e, s.ContributionID)
+		json.EncodeUUIDOf(e, s.ContributionID)
 	}
 	{
 		if s.UserID.Set {
@@ -5800,7 +5800,7 @@ func (s *Contribution) Decode(d *jx.Decoder) error {
 		case "contribution_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ContributionID = v
 				if err != nil {
 					return err
@@ -6170,11 +6170,11 @@ func (s *ContributionVote) Encode(e *jx.Encoder) {
 func (s *ContributionVote) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("user_id")
-		json.EncodeUUID(e, s.UserID)
+		json.EncodeUUIDOf(e, s.UserID)
 	}
 	{
 		e.FieldStart("contribution_id")
-		json.EncodeUUID(e, s.ContributionID)
+		json.EncodeUUIDOf(e, s.ContributionID)
 	}
 	{
 		e.FieldStart("vote")
@@ -6205,7 +6205,7 @@ func (s *ContributionVote) Decode(d *jx.Decoder) error {
 		case "user_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.UserID = v
 				if err != nil {
 					return err
@@ -6217,7 +6217,7 @@ func (s *ContributionVote) Decode(d *jx.Decoder) error {
 		case "contribution_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ContributionID = v
 				if err != nil {
 					return err
@@ -6317,7 +6317,7 @@ func (s *Conversation) Encode(e *jx.Encoder) {
 func (s *Conversation) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("conversation_id")
-		json.EncodeUUID(e, s.ConversationID)
+		json.EncodeUUIDOf(e, s.ConversationID)
 	}
 	{
 		e.FieldStart("created_at")
@@ -6342,7 +6342,7 @@ func (s *Conversation) Decode(d *jx.Decoder) error {
 		case "conversation_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ConversationID = v
 				if err != nil {
 					return err
@@ -6522,7 +6522,7 @@ func (s *CreateGroupRequest) encodeFields(e *jx.Encoder) {
 		e.FieldStart("members")
 		e.ArrStart()
 		for _, elem := range s.Members {
-			json.EncodeUUID(e, elem)
+			json.EncodeUUIDOf(e, elem)
 		}
 		e.ArrEnd()
 	}
@@ -6582,7 +6582,7 @@ func (s *CreateGroupRequest) Decode(d *jx.Decoder) error {
 				s.Members = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -10390,7 +10390,7 @@ func (s *FriendsRecentActivityResponseItem) Encode(e *jx.Encoder) {
 func (s *FriendsRecentActivityResponseItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("user_id")
-		json.EncodeUUID(e, s.UserID)
+		json.EncodeUUIDOf(e, s.UserID)
 	}
 	{
 		if s.Listens != nil {
@@ -10421,7 +10421,7 @@ func (s *FriendsRecentActivityResponseItem) Decode(d *jx.Decoder) error {
 		case "user_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.UserID = v
 				if err != nil {
 					return err
@@ -10514,7 +10514,7 @@ func (s *FriendsRecentActivityResponseItemListensItem) Encode(e *jx.Encoder) {
 func (s *FriendsRecentActivityResponseItemListensItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("track_id")
-		json.EncodeUUID(e, s.TrackID)
+		json.EncodeUUIDOf(e, s.TrackID)
 	}
 	{
 		e.FieldStart("seconds")
@@ -10544,7 +10544,7 @@ func (s *FriendsRecentActivityResponseItemListensItem) Decode(d *jx.Decoder) err
 		case "track_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.TrackID = v
 				if err != nil {
 					return err
@@ -13027,7 +13027,7 @@ func (s *GetLibraryAlbumsRequestExisting) encodeFields(e *jx.Encoder) {
 		e.FieldStart("ids")
 		e.ArrStart()
 		for _, elem := range s.Ids {
-			json.EncodeUUID(e, elem)
+			json.EncodeUUIDOf(e, elem)
 		}
 		e.ArrEnd()
 	}
@@ -13057,7 +13057,7 @@ func (s *GetLibraryAlbumsRequestExisting) Decode(d *jx.Decoder) error {
 				s.Ids = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -13496,7 +13496,7 @@ func (s *GetLibraryArtistsRequestExisting) encodeFields(e *jx.Encoder) {
 		e.FieldStart("ids")
 		e.ArrStart()
 		for _, elem := range s.Ids {
-			json.EncodeUUID(e, elem)
+			json.EncodeUUIDOf(e, elem)
 		}
 		e.ArrEnd()
 	}
@@ -13526,7 +13526,7 @@ func (s *GetLibraryArtistsRequestExisting) Decode(d *jx.Decoder) error {
 				s.Ids = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -13965,7 +13965,7 @@ func (s *GetLibraryPlaylistsRequestExisting) encodeFields(e *jx.Encoder) {
 		e.FieldStart("ids")
 		e.ArrStart()
 		for _, elem := range s.Ids {
-			json.EncodeUUID(e, elem)
+			json.EncodeUUIDOf(e, elem)
 		}
 		e.ArrEnd()
 	}
@@ -13995,7 +13995,7 @@ func (s *GetLibraryPlaylistsRequestExisting) Decode(d *jx.Decoder) error {
 				s.Ids = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -14434,7 +14434,7 @@ func (s *GetLibraryTracksRequestExisting) encodeFields(e *jx.Encoder) {
 		e.FieldStart("ids")
 		e.ArrStart()
 		for _, elem := range s.Ids {
-			json.EncodeUUID(e, elem)
+			json.EncodeUUIDOf(e, elem)
 		}
 		e.ArrEnd()
 	}
@@ -14464,7 +14464,7 @@ func (s *GetLibraryTracksRequestExisting) Decode(d *jx.Decoder) error {
 				s.Ids = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -17381,11 +17381,11 @@ func (s *Group) Encode(e *jx.Encoder) {
 func (s *Group) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("group_id")
-		json.EncodeUUID(e, s.GroupID)
+		json.EncodeUUIDOf(e, s.GroupID)
 	}
 	{
 		e.FieldStart("conversation_id")
-		json.EncodeUUID(e, s.ConversationID)
+		json.EncodeUUIDOf(e, s.ConversationID)
 	}
 	{
 		e.FieldStart("name")
@@ -17435,7 +17435,7 @@ func (s *Group) Decode(d *jx.Decoder) error {
 		case "group_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.GroupID = v
 				if err != nil {
 					return err
@@ -17447,7 +17447,7 @@ func (s *Group) Decode(d *jx.Decoder) error {
 		case "conversation_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ConversationID = v
 				if err != nil {
 					return err
@@ -17745,11 +17745,11 @@ func (s *GroupRole) Encode(e *jx.Encoder) {
 func (s *GroupRole) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("group_id")
-		json.EncodeUUID(e, s.GroupID)
+		json.EncodeUUIDOf(e, s.GroupID)
 	}
 	{
 		e.FieldStart("user_id")
-		json.EncodeUUID(e, s.UserID)
+		json.EncodeUUIDOf(e, s.UserID)
 	}
 	{
 		e.FieldStart("role")
@@ -17787,7 +17787,7 @@ func (s *GroupRole) Decode(d *jx.Decoder) error {
 		case "group_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.GroupID = v
 				if err != nil {
 					return err
@@ -17799,7 +17799,7 @@ func (s *GroupRole) Decode(d *jx.Decoder) error {
 		case "user_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.UserID = v
 				if err != nil {
 					return err
@@ -17939,7 +17939,7 @@ func (s *IntegrationMetadata) Encode(e *jx.Encoder) {
 func (s *IntegrationMetadata) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("user_id")
-		json.EncodeUUID(e, s.UserID)
+		json.EncodeUUIDOf(e, s.UserID)
 	}
 	{
 		e.FieldStart("provider")
@@ -17976,7 +17976,7 @@ func (s *IntegrationMetadata) Decode(d *jx.Decoder) error {
 		case "user_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.UserID = v
 				if err != nil {
 					return err
@@ -18321,11 +18321,11 @@ func (s *LibraryAddAlbumTrack) Encode(e *jx.Encoder) {
 func (s *LibraryAddAlbumTrack) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("album_id")
-		json.EncodeUUID(e, s.AlbumID)
+		json.EncodeUUIDOf(e, s.AlbumID)
 	}
 	{
 		e.FieldStart("track_id")
-		json.EncodeUUID(e, s.TrackID)
+		json.EncodeUUIDOf(e, s.TrackID)
 	}
 	{
 		if s.DiscNumber.Set {
@@ -18370,7 +18370,7 @@ func (s *LibraryAddAlbumTrack) Decode(d *jx.Decoder) error {
 		case "album_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.AlbumID = v
 				if err != nil {
 					return err
@@ -18382,7 +18382,7 @@ func (s *LibraryAddAlbumTrack) Decode(d *jx.Decoder) error {
 		case "track_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.TrackID = v
 				if err != nil {
 					return err
@@ -19418,7 +19418,7 @@ func (s *LibraryAddResult) Encode(e *jx.Encoder) {
 func (s *LibraryAddResult) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("id")
-		json.EncodeUUID(e, s.ID)
+		json.EncodeUUIDOf(e, s.ID)
 	}
 	{
 		if s.ReferenceID.Set {
@@ -19450,7 +19450,7 @@ func (s *LibraryAddResult) Decode(d *jx.Decoder) error {
 		case "id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ID = v
 				if err != nil {
 					return err
@@ -19677,11 +19677,11 @@ func (s *LibraryAddTrackArtist) Encode(e *jx.Encoder) {
 func (s *LibraryAddTrackArtist) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("track_id")
-		json.EncodeUUID(e, s.TrackID)
+		json.EncodeUUIDOf(e, s.TrackID)
 	}
 	{
 		e.FieldStart("artist_id")
-		json.EncodeUUID(e, s.ArtistID)
+		json.EncodeUUIDOf(e, s.ArtistID)
 	}
 	{
 		if s.Featured.Set {
@@ -19720,7 +19720,7 @@ func (s *LibraryAddTrackArtist) Decode(d *jx.Decoder) error {
 		case "track_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.TrackID = v
 				if err != nil {
 					return err
@@ -19732,7 +19732,7 @@ func (s *LibraryAddTrackArtist) Decode(d *jx.Decoder) error {
 		case "artist_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ArtistID = v
 				if err != nil {
 					return err
@@ -19845,7 +19845,7 @@ func (s *LibraryRemoveRequest) encodeFields(e *jx.Encoder) {
 			e.FieldStart("track_ids")
 			e.ArrStart()
 			for _, elem := range s.TrackIds {
-				json.EncodeUUID(e, elem)
+				json.EncodeUUIDOf(e, elem)
 			}
 			e.ArrEnd()
 		}
@@ -19855,7 +19855,7 @@ func (s *LibraryRemoveRequest) encodeFields(e *jx.Encoder) {
 			e.FieldStart("album_ids")
 			e.ArrStart()
 			for _, elem := range s.AlbumIds {
-				json.EncodeUUID(e, elem)
+				json.EncodeUUIDOf(e, elem)
 			}
 			e.ArrEnd()
 		}
@@ -19865,7 +19865,7 @@ func (s *LibraryRemoveRequest) encodeFields(e *jx.Encoder) {
 			e.FieldStart("artist_ids")
 			e.ArrStart()
 			for _, elem := range s.ArtistIds {
-				json.EncodeUUID(e, elem)
+				json.EncodeUUIDOf(e, elem)
 			}
 			e.ArrEnd()
 		}
@@ -19902,7 +19902,7 @@ func (s *LibraryRemoveRequest) Decode(d *jx.Decoder) error {
 				s.TrackIds = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -19921,7 +19921,7 @@ func (s *LibraryRemoveRequest) Decode(d *jx.Decoder) error {
 				s.AlbumIds = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -19940,7 +19940,7 @@ func (s *LibraryRemoveRequest) Decode(d *jx.Decoder) error {
 				s.ArtistIds = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -20438,11 +20438,11 @@ func (s *Listen) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("user_id")
-		json.EncodeUUID(e, s.UserID)
+		json.EncodeUUIDOf(e, s.UserID)
 	}
 	{
 		e.FieldStart("track_id")
-		json.EncodeUUID(e, s.TrackID)
+		json.EncodeUUIDOf(e, s.TrackID)
 	}
 	{
 		e.FieldStart("seconds")
@@ -20498,7 +20498,7 @@ func (s *Listen) Decode(d *jx.Decoder) error {
 		case "user_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.UserID = v
 				if err != nil {
 					return err
@@ -20510,7 +20510,7 @@ func (s *Listen) Decode(d *jx.Decoder) error {
 		case "track_id":
 			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.TrackID = v
 				if err != nil {
 					return err
@@ -20781,7 +20781,7 @@ func (s *Message) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("conversation_id")
-		json.EncodeUUID(e, s.ConversationID)
+		json.EncodeUUIDOf(e, s.ConversationID)
 	}
 	{
 		if s.UserID.Set {
@@ -20852,7 +20852,7 @@ func (s *Message) Decode(d *jx.Decoder) error {
 		case "conversation_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ConversationID = v
 				if err != nil {
 					return err
@@ -21114,7 +21114,7 @@ func (s *MessageReaction) Encode(e *jx.Encoder) {
 func (s *MessageReaction) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("user_id")
-		json.EncodeUUID(e, s.UserID)
+		json.EncodeUUIDOf(e, s.UserID)
 	}
 	{
 		e.FieldStart("message_id")
@@ -21149,7 +21149,7 @@ func (s *MessageReaction) Decode(d *jx.Decoder) error {
 		case "user_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.UserID = v
 				if err != nil {
 					return err
@@ -22393,7 +22393,7 @@ func (o OptNilUUID) Encode(e *jx.Encoder) {
 		e.Null()
 		return
 	}
-	json.EncodeUUID(e, o.Value)
+	json.EncodeUUIDOf(e, o.Value)
 }
 
 // Decode decodes uuid.UUID from json.
@@ -22414,7 +22414,7 @@ func (o *OptNilUUID) Decode(d *jx.Decoder) error {
 	}
 	o.Set = true
 	o.Null = false
-	v, err := json.DecodeUUID(d)
+	v, err := json.DecodeUUIDOf[uuid.UUID](d)
 	if err != nil {
 		return err
 	}
@@ -22793,7 +22793,7 @@ func (o OptUUID) Encode(e *jx.Encoder) {
 	if !o.Set {
 		return
 	}
-	json.EncodeUUID(e, o.Value)
+	json.EncodeUUIDOf(e, o.Value)
 }
 
 // Decode decodes uuid.UUID from json.
@@ -22802,7 +22802,7 @@ func (o *OptUUID) Decode(d *jx.Decoder) error {
 		return errors.New("invalid: unable to decode OptUUID to nil")
 	}
 	o.Set = true
-	v, err := json.DecodeUUID(d)
+	v, err := json.DecodeUUIDOf[uuid.UUID](d)
 	if err != nil {
 		return err
 	}
@@ -23007,11 +23007,11 @@ func (s *Playlist) Encode(e *jx.Encoder) {
 func (s *Playlist) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("playlist_id")
-		json.EncodeUUID(e, s.PlaylistID)
+		json.EncodeUUIDOf(e, s.PlaylistID)
 	}
 	{
 		e.FieldStart("user_id")
-		json.EncodeUUID(e, s.UserID)
+		json.EncodeUUIDOf(e, s.UserID)
 	}
 	{
 		e.FieldStart("name")
@@ -23061,7 +23061,7 @@ func (s *Playlist) Decode(d *jx.Decoder) error {
 		case "playlist_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.PlaylistID = v
 				if err != nil {
 					return err
@@ -23073,7 +23073,7 @@ func (s *Playlist) Decode(d *jx.Decoder) error {
 		case "user_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.UserID = v
 				if err != nil {
 					return err
@@ -23331,11 +23331,11 @@ func (s *PlaylistRole) Encode(e *jx.Encoder) {
 func (s *PlaylistRole) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("playlist_id")
-		json.EncodeUUID(e, s.PlaylistID)
+		json.EncodeUUIDOf(e, s.PlaylistID)
 	}
 	{
 		e.FieldStart("user_id")
-		json.EncodeUUID(e, s.UserID)
+		json.EncodeUUIDOf(e, s.UserID)
 	}
 	{
 		e.FieldStart("role")
@@ -23373,7 +23373,7 @@ func (s *PlaylistRole) Decode(d *jx.Decoder) error {
 		case "playlist_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.PlaylistID = v
 				if err != nil {
 					return err
@@ -23385,7 +23385,7 @@ func (s *PlaylistRole) Decode(d *jx.Decoder) error {
 		case "user_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.UserID = v
 				if err != nil {
 					return err
@@ -23525,11 +23525,11 @@ func (s *PlaylistTrack) Encode(e *jx.Encoder) {
 func (s *PlaylistTrack) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("playlist_id")
-		json.EncodeUUID(e, s.PlaylistID)
+		json.EncodeUUIDOf(e, s.PlaylistID)
 	}
 	{
 		e.FieldStart("track_id")
-		json.EncodeUUID(e, s.TrackID)
+		json.EncodeUUIDOf(e, s.TrackID)
 	}
 	{
 		e.FieldStart("position")
@@ -23567,7 +23567,7 @@ func (s *PlaylistTrack) Decode(d *jx.Decoder) error {
 		case "playlist_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.PlaylistID = v
 				if err != nil {
 					return err
@@ -23579,7 +23579,7 @@ func (s *PlaylistTrack) Decode(d *jx.Decoder) error {
 		case "track_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.TrackID = v
 				if err != nil {
 					return err
@@ -24199,11 +24199,11 @@ func (s *Relation) Encode(e *jx.Encoder) {
 func (s *Relation) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("source_id")
-		json.EncodeUUID(e, s.SourceID)
+		json.EncodeUUIDOf(e, s.SourceID)
 	}
 	{
 		e.FieldStart("target_id")
-		json.EncodeUUID(e, s.TargetID)
+		json.EncodeUUIDOf(e, s.TargetID)
 	}
 	{
 		e.FieldStart("relation")
@@ -24236,7 +24236,7 @@ func (s *Relation) Decode(d *jx.Decoder) error {
 		case "source_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.SourceID = v
 				if err != nil {
 					return err
@@ -24248,7 +24248,7 @@ func (s *Relation) Decode(d *jx.Decoder) error {
 		case "target_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.TargetID = v
 				if err != nil {
 					return err
@@ -24344,7 +24344,7 @@ func (s *RelationDetails) Encode(e *jx.Encoder) {
 func (s *RelationDetails) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("user_id")
-		json.EncodeUUID(e, s.UserID)
+		json.EncodeUUIDOf(e, s.UserID)
 	}
 	{
 		e.FieldStart("name")
@@ -24398,7 +24398,7 @@ func (s *RelationDetails) Decode(d *jx.Decoder) error {
 		case "user_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.UserID = v
 				if err != nil {
 					return err
@@ -25040,7 +25040,7 @@ func (s *RemoveFriendRequest) Encode(e *jx.Encoder) {
 func (s *RemoveFriendRequest) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("id")
-		json.EncodeUUID(e, s.ID)
+		json.EncodeUUIDOf(e, s.ID)
 	}
 }
 
@@ -25060,7 +25060,7 @@ func (s *RemoveFriendRequest) Decode(d *jx.Decoder) error {
 		case "id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ID = v
 				if err != nil {
 					return err
@@ -25702,7 +25702,7 @@ func (s *SearchIndexAlbum) Encode(e *jx.Encoder) {
 func (s *SearchIndexAlbum) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("id")
-		json.EncodeUUID(e, s.ID)
+		json.EncodeUUIDOf(e, s.ID)
 	}
 	{
 		if s.UserID.Set {
@@ -25734,7 +25734,7 @@ func (s *SearchIndexAlbum) Decode(d *jx.Decoder) error {
 		case "id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ID = v
 				if err != nil {
 					return err
@@ -25832,7 +25832,7 @@ func (s *SearchIndexArtist) Encode(e *jx.Encoder) {
 func (s *SearchIndexArtist) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("id")
-		json.EncodeUUID(e, s.ID)
+		json.EncodeUUIDOf(e, s.ID)
 	}
 	{
 		if s.UserID.Set {
@@ -25864,7 +25864,7 @@ func (s *SearchIndexArtist) Decode(d *jx.Decoder) error {
 		case "id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ID = v
 				if err != nil {
 					return err
@@ -25962,7 +25962,7 @@ func (s *SearchIndexTrack) Encode(e *jx.Encoder) {
 func (s *SearchIndexTrack) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("id")
-		json.EncodeUUID(e, s.ID)
+		json.EncodeUUIDOf(e, s.ID)
 	}
 	{
 		if s.UserID.Set {
@@ -25985,7 +25985,7 @@ func (s *SearchIndexTrack) encodeFields(e *jx.Encoder) {
 			e.FieldStart("album_ids")
 			e.ArrStart()
 			for _, elem := range s.AlbumIds {
-				json.EncodeUUID(e, elem)
+				json.EncodeUUIDOf(e, elem)
 			}
 			e.ArrEnd()
 		}
@@ -25995,7 +25995,7 @@ func (s *SearchIndexTrack) encodeFields(e *jx.Encoder) {
 			e.FieldStart("artist_ids")
 			e.ArrStart()
 			for _, elem := range s.ArtistIds {
-				json.EncodeUUID(e, elem)
+				json.EncodeUUIDOf(e, elem)
 			}
 			e.ArrEnd()
 		}
@@ -26005,7 +26005,7 @@ func (s *SearchIndexTrack) encodeFields(e *jx.Encoder) {
 			e.FieldStart("featured_artist_ids")
 			e.ArrStart()
 			for _, elem := range s.FeaturedArtistIds {
-				json.EncodeUUID(e, elem)
+				json.EncodeUUIDOf(e, elem)
 			}
 			e.ArrEnd()
 		}
@@ -26041,7 +26041,7 @@ func (s *SearchIndexTrack) Decode(d *jx.Decoder) error {
 		case "id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ID = v
 				if err != nil {
 					return err
@@ -26087,7 +26087,7 @@ func (s *SearchIndexTrack) Decode(d *jx.Decoder) error {
 				s.AlbumIds = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -26106,7 +26106,7 @@ func (s *SearchIndexTrack) Decode(d *jx.Decoder) error {
 				s.ArtistIds = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -26125,7 +26125,7 @@ func (s *SearchIndexTrack) Decode(d *jx.Decoder) error {
 				s.FeaturedArtistIds = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -26406,7 +26406,7 @@ func (s *SearchTrackResult) Encode(e *jx.Encoder) {
 func (s *SearchTrackResult) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("track_id")
-		json.EncodeUUID(e, s.TrackID)
+		json.EncodeUUIDOf(e, s.TrackID)
 	}
 	{
 		if s.UserID.Set {
@@ -26511,7 +26511,7 @@ func (s *SearchTrackResult) Decode(d *jx.Decoder) error {
 		case "track_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.TrackID = v
 				if err != nil {
 					return err
@@ -27425,7 +27425,7 @@ func (s *SessionAlbum) Encode(e *jx.Encoder) {
 func (s *SessionAlbum) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("id")
-		json.EncodeUUID(e, s.ID)
+		json.EncodeUUIDOf(e, s.ID)
 	}
 	{
 		e.FieldStart("name")
@@ -27457,7 +27457,7 @@ func (s *SessionAlbum) Decode(d *jx.Decoder) error {
 		case "id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ID = v
 				if err != nil {
 					return err
@@ -27555,7 +27555,7 @@ func (s *SessionArtist) Encode(e *jx.Encoder) {
 func (s *SessionArtist) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("id")
-		json.EncodeUUID(e, s.ID)
+		json.EncodeUUIDOf(e, s.ID)
 	}
 	{
 		e.FieldStart("name")
@@ -27580,7 +27580,7 @@ func (s *SessionArtist) Decode(d *jx.Decoder) error {
 		case "id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ID = v
 				if err != nil {
 					return err
@@ -27795,7 +27795,7 @@ func (s *SessionListen) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("track")
-		json.EncodeUUID(e, s.Track)
+		json.EncodeUUIDOf(e, s.Track)
 	}
 	{
 		e.FieldStart("start")
@@ -27838,7 +27838,7 @@ func (s *SessionListen) Decode(d *jx.Decoder) error {
 		case "track":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.Track = v
 				if err != nil {
 					return err
@@ -27938,7 +27938,7 @@ func (s *SessionTrack) Encode(e *jx.Encoder) {
 func (s *SessionTrack) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("id")
-		json.EncodeUUID(e, s.ID)
+		json.EncodeUUIDOf(e, s.ID)
 	}
 	{
 		e.FieldStart("name")
@@ -27949,7 +27949,7 @@ func (s *SessionTrack) encodeFields(e *jx.Encoder) {
 			e.FieldStart("artists")
 			e.ArrStart()
 			for _, elem := range s.Artists {
-				json.EncodeUUID(e, elem)
+				json.EncodeUUIDOf(e, elem)
 			}
 			e.ArrEnd()
 		}
@@ -27988,7 +27988,7 @@ func (s *SessionTrack) Decode(d *jx.Decoder) error {
 		case "id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ID = v
 				if err != nil {
 					return err
@@ -28014,7 +28014,7 @@ func (s *SessionTrack) Decode(d *jx.Decoder) error {
 				s.Artists = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -28382,7 +28382,7 @@ func (s *SetActivityItem) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("track_id")
-		json.EncodeUUID(e, s.TrackID)
+		json.EncodeUUIDOf(e, s.TrackID)
 	}
 	{
 		e.FieldStart("active")
@@ -28439,7 +28439,7 @@ func (s *SetActivityItem) Decode(d *jx.Decoder) error {
 		case "track_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.TrackID = v
 				if err != nil {
 					return err
@@ -29141,7 +29141,7 @@ func (s *SetPlaylistRolesRequestItem) Encode(e *jx.Encoder) {
 func (s *SetPlaylistRolesRequestItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("user_id")
-		json.EncodeUUID(e, s.UserID)
+		json.EncodeUUIDOf(e, s.UserID)
 	}
 	{
 		e.FieldStart("role")
@@ -29166,7 +29166,7 @@ func (s *SetPlaylistRolesRequestItem) Decode(d *jx.Decoder) error {
 		case "user_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.UserID = v
 				if err != nil {
 					return err
@@ -29812,7 +29812,7 @@ func (s *SyncRequest) encodeFields(e *jx.Encoder) {
 			e.FieldStart("tracks")
 			e.ArrStart()
 			for _, elem := range s.Tracks {
-				json.EncodeUUID(e, elem)
+				json.EncodeUUIDOf(e, elem)
 			}
 			e.ArrEnd()
 		}
@@ -29822,7 +29822,7 @@ func (s *SyncRequest) encodeFields(e *jx.Encoder) {
 			e.FieldStart("artists")
 			e.ArrStart()
 			for _, elem := range s.Artists {
-				json.EncodeUUID(e, elem)
+				json.EncodeUUIDOf(e, elem)
 			}
 			e.ArrEnd()
 		}
@@ -29832,7 +29832,7 @@ func (s *SyncRequest) encodeFields(e *jx.Encoder) {
 			e.FieldStart("albums")
 			e.ArrStart()
 			for _, elem := range s.Albums {
-				json.EncodeUUID(e, elem)
+				json.EncodeUUIDOf(e, elem)
 			}
 			e.ArrEnd()
 		}
@@ -29842,7 +29842,7 @@ func (s *SyncRequest) encodeFields(e *jx.Encoder) {
 			e.FieldStart("playlists")
 			e.ArrStart()
 			for _, elem := range s.Playlists {
-				json.EncodeUUID(e, elem)
+				json.EncodeUUIDOf(e, elem)
 			}
 			e.ArrEnd()
 		}
@@ -29883,7 +29883,7 @@ func (s *SyncRequest) Decode(d *jx.Decoder) error {
 				s.Tracks = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -29902,7 +29902,7 @@ func (s *SyncRequest) Decode(d *jx.Decoder) error {
 				s.Artists = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -29921,7 +29921,7 @@ func (s *SyncRequest) Decode(d *jx.Decoder) error {
 				s.Albums = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -29940,7 +29940,7 @@ func (s *SyncRequest) Decode(d *jx.Decoder) error {
 				s.Playlists = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -30286,7 +30286,7 @@ func (s *SyncResponseAlbumsItem) encodeFields(e *jx.Encoder) {
 			e.FieldStart("deleted")
 			e.ArrStart()
 			for _, elem := range s.Deleted {
-				json.EncodeUUID(e, elem)
+				json.EncodeUUIDOf(e, elem)
 			}
 			e.ArrEnd()
 		}
@@ -30346,7 +30346,7 @@ func (s *SyncResponseAlbumsItem) Decode(d *jx.Decoder) error {
 				s.Deleted = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -30418,7 +30418,7 @@ func (s *SyncResponseArtistsItem) encodeFields(e *jx.Encoder) {
 			e.FieldStart("deleted")
 			e.ArrStart()
 			for _, elem := range s.Deleted {
-				json.EncodeUUID(e, elem)
+				json.EncodeUUIDOf(e, elem)
 			}
 			e.ArrEnd()
 		}
@@ -30478,7 +30478,7 @@ func (s *SyncResponseArtistsItem) Decode(d *jx.Decoder) error {
 				s.Deleted = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -30550,7 +30550,7 @@ func (s *SyncResponsePlaylistsItem) encodeFields(e *jx.Encoder) {
 			e.FieldStart("deleted")
 			e.ArrStart()
 			for _, elem := range s.Deleted {
-				json.EncodeUUID(e, elem)
+				json.EncodeUUIDOf(e, elem)
 			}
 			e.ArrEnd()
 		}
@@ -30610,7 +30610,7 @@ func (s *SyncResponsePlaylistsItem) Decode(d *jx.Decoder) error {
 				s.Deleted = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -30682,7 +30682,7 @@ func (s *SyncResponseTracksItem) encodeFields(e *jx.Encoder) {
 			e.FieldStart("deleted")
 			e.ArrStart()
 			for _, elem := range s.Deleted {
-				json.EncodeUUID(e, elem)
+				json.EncodeUUIDOf(e, elem)
 			}
 			e.ArrEnd()
 		}
@@ -30742,7 +30742,7 @@ func (s *SyncResponseTracksItem) Decode(d *jx.Decoder) error {
 				s.Deleted = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -30791,7 +30791,7 @@ func (s *TopAlbumEntry) Encode(e *jx.Encoder) {
 func (s *TopAlbumEntry) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("id")
-		json.EncodeUUID(e, s.ID)
+		json.EncodeUUIDOf(e, s.ID)
 	}
 	{
 		e.FieldStart("rank")
@@ -30849,7 +30849,7 @@ func (s *TopAlbumEntry) Decode(d *jx.Decoder) error {
 		case "id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ID = v
 				if err != nil {
 					return err
@@ -30995,7 +30995,7 @@ func (s *TopArtistEntry) Encode(e *jx.Encoder) {
 func (s *TopArtistEntry) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("id")
-		json.EncodeUUID(e, s.ID)
+		json.EncodeUUIDOf(e, s.ID)
 	}
 	{
 		e.FieldStart("rank")
@@ -31046,7 +31046,7 @@ func (s *TopArtistEntry) Decode(d *jx.Decoder) error {
 		case "id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ID = v
 				if err != nil {
 					return err
@@ -31339,7 +31339,7 @@ func (s *TopTrackEntry) Encode(e *jx.Encoder) {
 func (s *TopTrackEntry) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("id")
-		json.EncodeUUID(e, s.ID)
+		json.EncodeUUIDOf(e, s.ID)
 	}
 	{
 		e.FieldStart("rank")
@@ -31402,7 +31402,7 @@ func (s *TopTrackEntry) Decode(d *jx.Decoder) error {
 		case "id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ID = v
 				if err != nil {
 					return err
@@ -31558,7 +31558,7 @@ func (s *Track) Encode(e *jx.Encoder) {
 func (s *Track) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("track_id")
-		json.EncodeUUID(e, s.TrackID)
+		json.EncodeUUIDOf(e, s.TrackID)
 	}
 	{
 		if s.UserID.Set {
@@ -31658,7 +31658,7 @@ func (s *Track) Decode(d *jx.Decoder) error {
 		case "track_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.TrackID = v
 				if err != nil {
 					return err
@@ -31859,11 +31859,11 @@ func (s *TrackArtist) Encode(e *jx.Encoder) {
 func (s *TrackArtist) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("track_id")
-		json.EncodeUUID(e, s.TrackID)
+		json.EncodeUUIDOf(e, s.TrackID)
 	}
 	{
 		e.FieldStart("artist_id")
-		json.EncodeUUID(e, s.ArtistID)
+		json.EncodeUUIDOf(e, s.ArtistID)
 	}
 	{
 		if s.Featured.Set {
@@ -31892,7 +31892,7 @@ func (s *TrackArtist) Decode(d *jx.Decoder) error {
 		case "track_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.TrackID = v
 				if err != nil {
 					return err
@@ -31904,7 +31904,7 @@ func (s *TrackArtist) Decode(d *jx.Decoder) error {
 		case "artist_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ArtistID = v
 				if err != nil {
 					return err
@@ -31990,11 +31990,11 @@ func (s *TrackArtistContribution) Encode(e *jx.Encoder) {
 func (s *TrackArtistContribution) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("track_id")
-		json.EncodeUUID(e, s.TrackID)
+		json.EncodeUUIDOf(e, s.TrackID)
 	}
 	{
 		e.FieldStart("artist_id")
-		json.EncodeUUID(e, s.ArtistID)
+		json.EncodeUUIDOf(e, s.ArtistID)
 	}
 	{
 		if s.Featured.Set {
@@ -32023,7 +32023,7 @@ func (s *TrackArtistContribution) Decode(d *jx.Decoder) error {
 		case "track_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.TrackID = v
 				if err != nil {
 					return err
@@ -32035,7 +32035,7 @@ func (s *TrackArtistContribution) Decode(d *jx.Decoder) error {
 		case "artist_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ArtistID = v
 				if err != nil {
 					return err
@@ -32234,11 +32234,11 @@ func (s *TrackArtistPrimaryKeys) Encode(e *jx.Encoder) {
 func (s *TrackArtistPrimaryKeys) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("track_id")
-		json.EncodeUUID(e, s.TrackID)
+		json.EncodeUUIDOf(e, s.TrackID)
 	}
 	{
 		e.FieldStart("artist_id")
-		json.EncodeUUID(e, s.ArtistID)
+		json.EncodeUUIDOf(e, s.ArtistID)
 	}
 }
 
@@ -32259,7 +32259,7 @@ func (s *TrackArtistPrimaryKeys) Decode(d *jx.Decoder) error {
 		case "track_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.TrackID = v
 				if err != nil {
 					return err
@@ -32271,7 +32271,7 @@ func (s *TrackArtistPrimaryKeys) Decode(d *jx.Decoder) error {
 		case "artist_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.ArtistID = v
 				if err != nil {
 					return err
@@ -32347,7 +32347,7 @@ func (s *TrackContribution) Encode(e *jx.Encoder) {
 func (s *TrackContribution) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("track_id")
-		json.EncodeUUID(e, s.TrackID)
+		json.EncodeUUIDOf(e, s.TrackID)
 	}
 	{
 		e.FieldStart("name")
@@ -32421,7 +32421,7 @@ func (s *TrackContribution) Decode(d *jx.Decoder) error {
 		case "track_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.TrackID = v
 				if err != nil {
 					return err
@@ -32603,7 +32603,7 @@ func (s *TrackContributions) encodeFields(e *jx.Encoder) {
 			e.FieldStart("remove")
 			e.ArrStart()
 			for _, elem := range s.Remove {
-				json.EncodeUUID(e, elem)
+				json.EncodeUUIDOf(e, elem)
 			}
 			e.ArrEnd()
 		}
@@ -32676,7 +32676,7 @@ func (s *TrackContributions) Decode(d *jx.Decoder) error {
 				s.Remove = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -33034,13 +33034,13 @@ func (s *TrackMergeSet) Encode(e *jx.Encoder) {
 func (s *TrackMergeSet) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("main")
-		json.EncodeUUID(e, s.Main)
+		json.EncodeUUIDOf(e, s.Main)
 	}
 	{
 		e.FieldStart("inherit")
 		e.ArrStart()
 		for _, elem := range s.Inherit {
-			json.EncodeUUID(e, elem)
+			json.EncodeUUIDOf(e, elem)
 		}
 		e.ArrEnd()
 	}
@@ -33063,7 +33063,7 @@ func (s *TrackMergeSet) Decode(d *jx.Decoder) error {
 		case "main":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.Main = v
 				if err != nil {
 					return err
@@ -33078,7 +33078,7 @@ func (s *TrackMergeSet) Decode(d *jx.Decoder) error {
 				s.Inherit = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem uuid.UUID
-					v, err := json.DecodeUUID(d)
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
 					elem = v
 					if err != nil {
 						return err
@@ -33968,7 +33968,7 @@ func (s *User) Encode(e *jx.Encoder) {
 func (s *User) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("user_id")
-		json.EncodeUUID(e, s.UserID)
+		json.EncodeUUIDOf(e, s.UserID)
 	}
 	{
 		e.FieldStart("handle")
@@ -34025,7 +34025,7 @@ func (s *User) Decode(d *jx.Decoder) error {
 		case "user_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.UserID = v
 				if err != nil {
 					return err
@@ -34181,11 +34181,11 @@ func (s *UserAsset) Encode(e *jx.Encoder) {
 func (s *UserAsset) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("user_id")
-		json.EncodeUUID(e, s.UserID)
+		json.EncodeUUIDOf(e, s.UserID)
 	}
 	{
 		e.FieldStart("asset_id")
-		json.EncodeUUID(e, s.AssetID)
+		json.EncodeUUIDOf(e, s.AssetID)
 	}
 	{
 		e.FieldStart("position")
@@ -34211,7 +34211,7 @@ func (s *UserAsset) Decode(d *jx.Decoder) error {
 		case "user_id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.UserID = v
 				if err != nil {
 					return err
@@ -34223,7 +34223,7 @@ func (s *UserAsset) Decode(d *jx.Decoder) error {
 		case "asset_id":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeUUID(d)
+				v, err := json.DecodeUUIDOf[uuid.UUID](d)
 				s.AssetID = v
 				if err != nil {
 					return err

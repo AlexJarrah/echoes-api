@@ -5,10 +5,11 @@ package openapi
 import (
 	"net/http"
 	"net/url"
+	"uuid"
 
 	"github.com/go-faster/errors"
-	"github.com/google/uuid"
 	"github.com/ogen-go/ogen/conv"
+	ht "github.com/ogen-go/ogen/http"
 	"github.com/ogen-go/ogen/middleware"
 	"github.com/ogen-go/ogen/ogenerrors"
 	"github.com/ogen-go/ogen/uri"
@@ -56,7 +57,7 @@ func decodeAddGroupRolesParams(args [1]string, argsEscaped bool, r *http.Request
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -137,7 +138,7 @@ func decodeAddMessageReactionParams(args [3]string, argsEscaped bool, r *http.Re
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -292,7 +293,7 @@ func decodeAddPlaylistTracksParams(args [1]string, argsEscaped bool, r *http.Req
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -357,7 +358,7 @@ func decodeDeleteContributionParams(args [1]string, argsEscaped bool, r *http.Re
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -422,7 +423,7 @@ func decodeDeleteGroupParams(args [1]string, argsEscaped bool, r *http.Request) 
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -495,7 +496,7 @@ func decodeDeleteGroupRoleParams(args [2]string, argsEscaped bool, r *http.Reque
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -540,7 +541,7 @@ func decodeDeleteGroupRoleParams(args [2]string, argsEscaped bool, r *http.Reque
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -678,7 +679,7 @@ func decodeDeleteMessageParams(args [2]string, argsEscaped bool, r *http.Request
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -804,7 +805,7 @@ func decodeDeleteMessageReactionParams(args [3]string, argsEscaped bool, r *http
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -959,7 +960,7 @@ func decodeDeletePlaylistParams(args [1]string, argsEscaped bool, r *http.Reques
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -1032,7 +1033,7 @@ func decodeDeletePlaylistRoleParams(args [2]string, argsEscaped bool, r *http.Re
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -1077,7 +1078,7 @@ func decodeDeletePlaylistRoleParams(args [2]string, argsEscaped bool, r *http.Re
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -1150,7 +1151,7 @@ func decodeDeletePlaylistTrackParams(args [2]string, argsEscaped bool, r *http.R
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -1195,7 +1196,7 @@ func decodeDeletePlaylistTrackParams(args [2]string, argsEscaped bool, r *http.R
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -1260,7 +1261,7 @@ func decodeDeleteUserAssetParams(args [1]string, argsEscaped bool, r *http.Reque
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -1325,7 +1326,7 @@ func decodeEditGroupParams(args [1]string, argsEscaped bool, r *http.Request) (p
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -1398,7 +1399,7 @@ func decodeEditMessageParams(args [2]string, argsEscaped bool, r *http.Request) 
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -1508,7 +1509,7 @@ func decodeEditPlaylistParams(args [1]string, argsEscaped bool, r *http.Request)
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -1581,7 +1582,7 @@ func decodeEditPlaylistRoleParams(args [2]string, argsEscaped bool, r *http.Requ
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -1626,7 +1627,7 @@ func decodeEditPlaylistRoleParams(args [2]string, argsEscaped bool, r *http.Requ
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -1699,7 +1700,7 @@ func decodeEditPlaylistTrackParams(args [2]string, argsEscaped bool, r *http.Req
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -1744,7 +1745,7 @@ func decodeEditPlaylistTrackParams(args [2]string, argsEscaped bool, r *http.Req
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -1809,7 +1810,7 @@ func decodeEditUserAssetParams(args [1]string, argsEscaped bool, r *http.Request
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -1874,7 +1875,7 @@ func decodeGetAlbumParams(args [1]string, argsEscaped bool, r *http.Request) (pa
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -1901,6 +1902,8 @@ func decodeGetAlbumParams(args [1]string, argsEscaped bool, r *http.Request) (pa
 // GetAlbumAssetParams is parameters of getAlbumAsset operation.
 type GetAlbumAssetParams struct {
 	AssetID uuid.UUID
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackGetAlbumAssetParams(packed middleware.Parameters) (params GetAlbumAssetParams) {
@@ -1911,10 +1914,20 @@ func unpackGetAlbumAssetParams(packed middleware.Parameters) (params GetAlbumAss
 		}
 		params.AssetID = packed[key].(uuid.UUID)
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeGetAlbumAssetParams(args [1]string, argsEscaped bool, r *http.Request) (params GetAlbumAssetParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: asset_id.
 	if err := func() error {
 		param := args[0]
@@ -1939,7 +1952,7 @@ func decodeGetAlbumAssetParams(args [1]string, argsEscaped bool, r *http.Request
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -1957,6 +1970,27 @@ func decodeGetAlbumAssetParams(args [1]string, argsEscaped bool, r *http.Request
 		return params, &ogenerrors.DecodeParamError{
 			Name: "asset_id",
 			In:   "path",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}
@@ -2004,7 +2038,7 @@ func decodeGetArtistParams(args [1]string, argsEscaped bool, r *http.Request) (p
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -2031,6 +2065,8 @@ func decodeGetArtistParams(args [1]string, argsEscaped bool, r *http.Request) (p
 // GetArtistAssetParams is parameters of getArtistAsset operation.
 type GetArtistAssetParams struct {
 	AssetID uuid.UUID
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackGetArtistAssetParams(packed middleware.Parameters) (params GetArtistAssetParams) {
@@ -2041,10 +2077,20 @@ func unpackGetArtistAssetParams(packed middleware.Parameters) (params GetArtistA
 		}
 		params.AssetID = packed[key].(uuid.UUID)
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeGetArtistAssetParams(args [1]string, argsEscaped bool, r *http.Request) (params GetArtistAssetParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: asset_id.
 	if err := func() error {
 		param := args[0]
@@ -2069,7 +2115,7 @@ func decodeGetArtistAssetParams(args [1]string, argsEscaped bool, r *http.Reques
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -2087,6 +2133,27 @@ func decodeGetArtistAssetParams(args [1]string, argsEscaped bool, r *http.Reques
 		return params, &ogenerrors.DecodeParamError{
 			Name: "asset_id",
 			In:   "path",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}
@@ -2158,7 +2225,7 @@ func decodeGetCalendarListensParams(args [1]string, argsEscaped bool, r *http.Re
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -2196,7 +2263,7 @@ func decodeGetCalendarListensParams(args [1]string, argsEscaped bool, r *http.Re
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2362,7 +2429,7 @@ func decodeGetContributionParams(args [1]string, argsEscaped bool, r *http.Reque
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -2427,7 +2494,7 @@ func decodeGetContributionVotesParams(args [1]string, argsEscaped bool, r *http.
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -2531,7 +2598,7 @@ func decodeGetContributionsParams(args [0]string, argsEscaped bool, r *http.Requ
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2572,7 +2639,7 @@ func decodeGetContributionsParams(args [0]string, argsEscaped bool, r *http.Requ
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2813,7 +2880,7 @@ func decodeGetGroupParams(args [1]string, argsEscaped bool, r *http.Request) (pa
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -2878,7 +2945,7 @@ func decodeGetGroupRolesParams(args [1]string, argsEscaped bool, r *http.Request
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -3008,7 +3075,7 @@ func decodeGetLyricsParams(args [1]string, argsEscaped bool, r *http.Request) (p
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -3102,7 +3169,7 @@ func decodeGetMessageThreadParams(args [2]string, argsEscaped bool, r *http.Requ
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -3345,7 +3412,7 @@ func decodeGetMessagesParams(args [1]string, argsEscaped bool, r *http.Request) 
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -3522,7 +3589,7 @@ func decodeGetPlaylistParams(args [1]string, argsEscaped bool, r *http.Request) 
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -3587,7 +3654,7 @@ func decodeGetPlaylistRolesParams(args [1]string, argsEscaped bool, r *http.Requ
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -3652,7 +3719,7 @@ func decodeGetPlaylistTracksParams(args [1]string, argsEscaped bool, r *http.Req
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -3717,7 +3784,7 @@ func decodeGetTrackParams(args [1]string, argsEscaped bool, r *http.Request) (pa
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -3782,7 +3849,7 @@ func decodeGetTrackDetailsParams(args [1]string, argsEscaped bool, r *http.Reque
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -3809,6 +3876,8 @@ func decodeGetTrackDetailsParams(args [1]string, argsEscaped bool, r *http.Reque
 // GetUserAssetParams is parameters of getUserAsset operation.
 type GetUserAssetParams struct {
 	AssetID uuid.UUID
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackGetUserAssetParams(packed middleware.Parameters) (params GetUserAssetParams) {
@@ -3819,10 +3888,20 @@ func unpackGetUserAssetParams(packed middleware.Parameters) (params GetUserAsset
 		}
 		params.AssetID = packed[key].(uuid.UUID)
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeGetUserAssetParams(args [1]string, argsEscaped bool, r *http.Request) (params GetUserAssetParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: asset_id.
 	if err := func() error {
 		param := args[0]
@@ -3847,7 +3926,7 @@ func decodeGetUserAssetParams(args [1]string, argsEscaped bool, r *http.Request)
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -3865,6 +3944,27 @@ func decodeGetUserAssetParams(args [1]string, argsEscaped bool, r *http.Request)
 		return params, &ogenerrors.DecodeParamError{
 			Name: "asset_id",
 			In:   "path",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}
@@ -3908,7 +4008,7 @@ func decodeGetUserAssetsParams(args [0]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -4049,7 +4149,7 @@ func decodeReadMessageParams(args [2]string, argsEscaped bool, r *http.Request) 
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -4159,7 +4259,7 @@ func decodeRemoveContributionVoteParams(args [1]string, argsEscaped bool, r *htt
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -4224,7 +4324,7 @@ func decodeReviewContributionParams(args [1]string, argsEscaped bool, r *http.Re
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -4289,7 +4389,7 @@ func decodeSendMessageParams(args [1]string, argsEscaped bool, r *http.Request) 
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -4354,7 +4454,7 @@ func decodeSetPlaylistRolesParams(args [1]string, argsEscaped bool, r *http.Requ
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -4709,7 +4809,7 @@ func decodeSubsonicDownloadParams(args [0]string, argsEscaped bool, r *http.Requ
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -4757,6 +4857,8 @@ type SubsonicStreamParams struct {
 	TimeOffset OptInt `json:",omitempty,omitzero"`
 	// Include an estimated Content-Length header.
 	EstimateContentLength OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackSubsonicStreamParams(packed middleware.Parameters) (params SubsonicStreamParams) {
@@ -4847,11 +4949,21 @@ func unpackSubsonicStreamParams(packed middleware.Parameters) (params SubsonicSt
 			params.EstimateContentLength = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeSubsonicStreamParams(args [0]string, argsEscaped bool, r *http.Request) (params SubsonicStreamParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: u.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -5108,7 +5220,7 @@ func decodeSubsonicStreamParams(args [0]string, argsEscaped bool, r *http.Reques
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -5363,6 +5475,27 @@ func decodeSubsonicStreamParams(args [0]string, argsEscaped bool, r *http.Reques
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -5415,7 +5548,7 @@ func decodeUpdateGroupRolesParams(args [2]string, argsEscaped bool, r *http.Requ
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -5460,7 +5593,7 @@ func decodeUpdateGroupRolesParams(args [2]string, argsEscaped bool, r *http.Requ
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -5525,7 +5658,7 @@ func decodeUploadTrackAudioParams(args [1]string, argsEscaped bool, r *http.Requ
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}
@@ -5590,7 +5723,7 @@ func decodeVoteContributionParams(args [1]string, argsEscaped bool, r *http.Requ
 					return err
 				}
 
-				c, err := conv.ToUUID(val)
+				c, err := conv.ToUUIDOf[uuid.UUID](val)
 				if err != nil {
 					return err
 				}

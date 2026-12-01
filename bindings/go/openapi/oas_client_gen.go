@@ -908,7 +908,7 @@ func (c *Client) sendAddGroupRoles(ctx context.Context, request []GroupRole, par
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.GroupID))
+			return e.EncodeValue(conv.UUIDOfToString(params.GroupID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -1069,7 +1069,7 @@ func (c *Client) sendAddMessageReaction(ctx context.Context, params AddMessageRe
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.ConversationID))
+			return e.EncodeValue(conv.UUIDOfToString(params.ConversationID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -1273,7 +1273,7 @@ func (c *Client) sendAddPlaylistTracks(ctx context.Context, request AddPlaylistT
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.PlaylistID))
+			return e.EncodeValue(conv.UUIDOfToString(params.PlaylistID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -2027,7 +2027,7 @@ func (c *Client) sendDeleteContribution(ctx context.Context, params DeleteContri
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.ContributionID))
+			return e.EncodeValue(conv.UUIDOfToString(params.ContributionID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -2184,7 +2184,7 @@ func (c *Client) sendDeleteGroup(ctx context.Context, params DeleteGroupParams, 
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.GroupID))
+			return e.EncodeValue(conv.UUIDOfToString(params.GroupID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -2341,7 +2341,7 @@ func (c *Client) sendDeleteGroupRole(ctx context.Context, params DeleteGroupRole
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.GroupID))
+			return e.EncodeValue(conv.UUIDOfToString(params.GroupID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -2360,7 +2360,7 @@ func (c *Client) sendDeleteGroupRole(ctx context.Context, params DeleteGroupRole
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.UserID))
+			return e.EncodeValue(conv.UUIDOfToString(params.UserID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -2674,7 +2674,7 @@ func (c *Client) sendDeleteMessage(ctx context.Context, params DeleteMessagePara
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.ConversationID))
+			return e.EncodeValue(conv.UUIDOfToString(params.ConversationID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -2850,7 +2850,7 @@ func (c *Client) sendDeleteMessageReaction(ctx context.Context, params DeleteMes
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.ConversationID))
+			return e.EncodeValue(conv.UUIDOfToString(params.ConversationID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -3045,7 +3045,7 @@ func (c *Client) sendDeletePlaylist(ctx context.Context, params DeletePlaylistPa
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.PlaylistID))
+			return e.EncodeValue(conv.UUIDOfToString(params.PlaylistID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -3202,7 +3202,7 @@ func (c *Client) sendDeletePlaylistRole(ctx context.Context, params DeletePlayli
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.PlaylistID))
+			return e.EncodeValue(conv.UUIDOfToString(params.PlaylistID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -3221,7 +3221,7 @@ func (c *Client) sendDeletePlaylistRole(ctx context.Context, params DeletePlayli
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.UserID))
+			return e.EncodeValue(conv.UUIDOfToString(params.UserID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -3378,7 +3378,7 @@ func (c *Client) sendDeletePlaylistTrack(ctx context.Context, params DeletePlayl
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.PlaylistID))
+			return e.EncodeValue(conv.UUIDOfToString(params.PlaylistID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -3397,7 +3397,7 @@ func (c *Client) sendDeletePlaylistTrack(ctx context.Context, params DeletePlayl
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.TrackID))
+			return e.EncodeValue(conv.UUIDOfToString(params.TrackID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -3552,7 +3552,7 @@ func (c *Client) sendDeleteUserAsset(ctx context.Context, params DeleteUserAsset
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.AssetID))
+			return e.EncodeValue(conv.UUIDOfToString(params.AssetID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -3718,7 +3718,7 @@ func (c *Client) sendEditGroup(ctx context.Context, request *EditGroupRequest, p
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.GroupID))
+			return e.EncodeValue(conv.UUIDOfToString(params.GroupID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -3878,7 +3878,7 @@ func (c *Client) sendEditMessage(ctx context.Context, request *EditMessageReques
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.ConversationID))
+			return e.EncodeValue(conv.UUIDOfToString(params.ConversationID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -4066,7 +4066,7 @@ func (c *Client) sendEditPlaylist(ctx context.Context, request *EditPlaylistRequ
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.PlaylistID))
+			return e.EncodeValue(conv.UUIDOfToString(params.PlaylistID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -4235,7 +4235,7 @@ func (c *Client) sendEditPlaylistRole(ctx context.Context, request *EditPlaylist
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.PlaylistID))
+			return e.EncodeValue(conv.UUIDOfToString(params.PlaylistID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -4254,7 +4254,7 @@ func (c *Client) sendEditPlaylistRole(ctx context.Context, request *EditPlaylist
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.UserID))
+			return e.EncodeValue(conv.UUIDOfToString(params.UserID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -4423,7 +4423,7 @@ func (c *Client) sendEditPlaylistTrack(ctx context.Context, request *EditPlaylis
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.PlaylistID))
+			return e.EncodeValue(conv.UUIDOfToString(params.PlaylistID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -4442,7 +4442,7 @@ func (c *Client) sendEditPlaylistTrack(ctx context.Context, request *EditPlaylis
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.TrackID))
+			return e.EncodeValue(conv.UUIDOfToString(params.TrackID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -4602,7 +4602,7 @@ func (c *Client) sendEditUserAsset(ctx context.Context, request *EditUserAssetRe
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.AssetID))
+			return e.EncodeValue(conv.UUIDOfToString(params.AssetID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -4762,7 +4762,7 @@ func (c *Client) sendGetAlbum(ctx context.Context, params GetAlbumParams, reques
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.AlbumID))
+			return e.EncodeValue(conv.UUIDOfToString(params.AlbumID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -4917,7 +4917,7 @@ func (c *Client) sendGetAlbumAsset(ctx context.Context, params GetAlbumAssetPara
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.AssetID))
+			return e.EncodeValue(conv.UUIDOfToString(params.AssetID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -4933,6 +4933,20 @@ func (c *Client) sendGetAlbumAsset(ctx context.Context, params GetAlbumAssetPara
 	r, err := ht.NewRequest(ctx, "GET", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
 	}
 
 	{
@@ -5074,7 +5088,7 @@ func (c *Client) sendGetArtist(ctx context.Context, params GetArtistParams, requ
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.ArtistID))
+			return e.EncodeValue(conv.UUIDOfToString(params.ArtistID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -5229,7 +5243,7 @@ func (c *Client) sendGetArtistAsset(ctx context.Context, params GetArtistAssetPa
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.AssetID))
+			return e.EncodeValue(conv.UUIDOfToString(params.AssetID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -5245,6 +5259,20 @@ func (c *Client) sendGetArtistAsset(ctx context.Context, params GetArtistAssetPa
 	r, err := ht.NewRequest(ctx, "GET", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
 	}
 
 	{
@@ -5493,7 +5521,7 @@ func (c *Client) sendGetCalendarListens(ctx context.Context, params GetCalendarL
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.UserID))
+			return e.EncodeValue(conv.UUIDOfToString(params.UserID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -5518,7 +5546,7 @@ func (c *Client) sendGetCalendarListens(ctx context.Context, params GetCalendarL
 
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if val, ok := params.AuthID.Get(); ok {
-				return e.EncodeValue(conv.UUIDToString(val))
+				return e.EncodeValue(conv.UUIDOfToString(val))
 			}
 			return nil
 		}); err != nil {
@@ -5813,7 +5841,7 @@ func (c *Client) sendGetContribution(ctx context.Context, params GetContribution
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.ContributionID))
+			return e.EncodeValue(conv.UUIDOfToString(params.ContributionID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -5970,7 +5998,7 @@ func (c *Client) sendGetContributionVotes(ctx context.Context, params GetContrib
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.ContributionID))
+			return e.EncodeValue(conv.UUIDOfToString(params.ContributionID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -6134,7 +6162,7 @@ func (c *Client) sendGetContributions(ctx context.Context, params GetContributio
 
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if val, ok := params.UserID.Get(); ok {
-				return e.EncodeValue(conv.UUIDToString(val))
+				return e.EncodeValue(conv.UUIDOfToString(val))
 			}
 			return nil
 		}); err != nil {
@@ -6151,7 +6179,7 @@ func (c *Client) sendGetContributions(ctx context.Context, params GetContributio
 
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if val, ok := params.EntityID.Get(); ok {
-				return e.EncodeValue(conv.UUIDToString(val))
+				return e.EncodeValue(conv.UUIDOfToString(val))
 			}
 			return nil
 		}); err != nil {
@@ -6873,7 +6901,7 @@ func (c *Client) sendGetGroup(ctx context.Context, params GetGroupParams, reques
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.GroupID))
+			return e.EncodeValue(conv.UUIDOfToString(params.GroupID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -7030,7 +7058,7 @@ func (c *Client) sendGetGroupRoles(ctx context.Context, params GetGroupRolesPara
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.GroupID))
+			return e.EncodeValue(conv.UUIDOfToString(params.GroupID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -8406,7 +8434,7 @@ func (c *Client) sendGetLyrics(ctx context.Context, params GetLyricsParams, requ
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.LyricsID))
+			return e.EncodeValue(conv.UUIDOfToString(params.LyricsID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -8563,7 +8591,7 @@ func (c *Client) sendGetMessageThread(ctx context.Context, params GetMessageThre
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.ConversationID))
+			return e.EncodeValue(conv.UUIDOfToString(params.ConversationID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -8778,7 +8806,7 @@ func (c *Client) sendGetMessages(ctx context.Context, params GetMessagesParams, 
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.ConversationID))
+			return e.EncodeValue(conv.UUIDOfToString(params.ConversationID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -9080,7 +9108,7 @@ func (c *Client) sendGetPlaylist(ctx context.Context, params GetPlaylistParams, 
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.PlaylistID))
+			return e.EncodeValue(conv.UUIDOfToString(params.PlaylistID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -9237,7 +9265,7 @@ func (c *Client) sendGetPlaylistRoles(ctx context.Context, params GetPlaylistRol
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.PlaylistID))
+			return e.EncodeValue(conv.UUIDOfToString(params.PlaylistID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -9395,7 +9423,7 @@ func (c *Client) sendGetPlaylistTracks(ctx context.Context, params GetPlaylistTr
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.PlaylistID))
+			return e.EncodeValue(conv.UUIDOfToString(params.PlaylistID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -9692,7 +9720,7 @@ func (c *Client) sendGetTrack(ctx context.Context, params GetTrackParams, reques
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.TrackID))
+			return e.EncodeValue(conv.UUIDOfToString(params.TrackID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -9849,7 +9877,7 @@ func (c *Client) sendGetTrackDetails(ctx context.Context, params GetTrackDetails
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.TrackID))
+			return e.EncodeValue(conv.UUIDOfToString(params.TrackID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -10163,7 +10191,7 @@ func (c *Client) sendGetUserAsset(ctx context.Context, params GetUserAssetParams
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.AssetID))
+			return e.EncodeValue(conv.UUIDOfToString(params.AssetID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -10179,6 +10207,20 @@ func (c *Client) sendGetUserAsset(ctx context.Context, params GetUserAssetParams
 	r, err := ht.NewRequest(ctx, "GET", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
 	}
 
 	{
@@ -10324,7 +10366,7 @@ func (c *Client) sendGetUserAssets(ctx context.Context, params GetUserAssetsPara
 
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if val, ok := params.UserID.Get(); ok {
-				return e.EncodeValue(conv.UUIDToString(val))
+				return e.EncodeValue(conv.UUIDOfToString(val))
 			}
 			return nil
 		}); err != nil {
@@ -11655,7 +11697,7 @@ func (c *Client) sendReadMessage(ctx context.Context, params ReadMessageParams, 
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.ConversationID))
+			return e.EncodeValue(conv.UUIDOfToString(params.ConversationID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -11950,7 +11992,7 @@ func (c *Client) sendRemoveContributionVote(ctx context.Context, params RemoveCo
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.ContributionID))
+			return e.EncodeValue(conv.UUIDOfToString(params.ContributionID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -12401,7 +12443,7 @@ func (c *Client) sendReviewContribution(ctx context.Context, request *ReviewCont
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.ContributionID))
+			return e.EncodeValue(conv.UUIDOfToString(params.ContributionID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -12721,7 +12763,7 @@ func (c *Client) sendSendMessage(ctx context.Context, request *SendMessageReques
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.ConversationID))
+			return e.EncodeValue(conv.UUIDOfToString(params.ConversationID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -13326,7 +13368,7 @@ func (c *Client) sendSetPlaylistRoles(ctx context.Context, request SetPlaylistRo
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.PlaylistID))
+			return e.EncodeValue(conv.UUIDOfToString(params.PlaylistID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -13697,7 +13739,7 @@ func (c *Client) sendSubsonicDownload(ctx context.Context, params SubsonicDownlo
 		}
 
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			return e.EncodeValue(conv.UUIDToString(params.ID))
+			return e.EncodeValue(conv.UUIDOfToString(params.ID))
 		}); err != nil {
 			return res, errors.Wrap(err, "encode query")
 		}
@@ -13908,7 +13950,7 @@ func (c *Client) sendSubsonicStream(ctx context.Context, params SubsonicStreamPa
 		}
 
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			return e.EncodeValue(conv.UUIDToString(params.ID))
+			return e.EncodeValue(conv.UUIDOfToString(params.ID))
 		}); err != nil {
 			return res, errors.Wrap(err, "encode query")
 		}
@@ -13987,6 +14029,20 @@ func (c *Client) sendSubsonicStream(ctx context.Context, params SubsonicStreamPa
 	r, err := ht.NewRequest(ctx, "GET", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
 	}
 
 	if err := c.onRequest(ctx, r); err != nil {
@@ -14246,7 +14302,7 @@ func (c *Client) sendUpdateGroupRoles(ctx context.Context, request *UpdateGroupR
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.GroupID))
+			return e.EncodeValue(conv.UUIDOfToString(params.GroupID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -14265,7 +14321,7 @@ func (c *Client) sendUpdateGroupRoles(ctx context.Context, request *UpdateGroupR
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.UserID))
+			return e.EncodeValue(conv.UUIDOfToString(params.UserID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -14718,7 +14774,7 @@ func (c *Client) sendUploadTrackAudio(ctx context.Context, request *UploadTrackA
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.TrackID))
+			return e.EncodeValue(conv.UUIDOfToString(params.TrackID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -15027,7 +15083,7 @@ func (c *Client) sendVoteContribution(ctx context.Context, request *VoteContribu
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.ContributionID))
+			return e.EncodeValue(conv.UUIDOfToString(params.ContributionID))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}

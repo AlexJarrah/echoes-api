@@ -17,10 +17,17 @@ var (
 	rn1AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
+	rn39AllowedHeaders = map[string]string{
+		"GET": "Accept",
+	}
+	rn44AllowedHeaders = map[string]string{
+		"GET": "Accept",
+	}
 	rn17AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
 	rn34AllowedHeaders = map[string]string{
+		"GET":   "Accept",
 		"PATCH": "Content-Type",
 	}
 	rn52AllowedHeaders = map[string]string{
@@ -127,6 +134,9 @@ var (
 	}
 	rn82AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
+	}
+	rn113AllowedHeaders = map[string]string{
+		"GET": "Accept",
 	}
 	rn114AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
@@ -428,7 +438,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 										default:
 											s.notAllowed(w, r, notAllowedParams{
 												allowedMethods: "GET",
-												allowedHeaders: nil,
+												allowedHeaders: rn39AllowedHeaders,
 												acceptPost:     "",
 												acceptPatch:    "",
 											})
@@ -464,7 +474,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 										default:
 											s.notAllowed(w, r, notAllowedParams{
 												allowedMethods: "GET",
-												allowedHeaders: nil,
+												allowedHeaders: rn44AllowedHeaders,
 												acceptPost:     "",
 												acceptPatch:    "",
 											})
@@ -2291,7 +2301,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 									default:
 										s.notAllowed(w, r, notAllowedParams{
 											allowedMethods: "GET",
-											allowedHeaders: nil,
+											allowedHeaders: rn113AllowedHeaders,
 											acceptPost:     "",
 											acceptPatch:    "",
 										})

@@ -3,7 +3,6 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 contracts  := absolute_path("contracts")
 generation := absolute_path("generation")
 bindings   := absolute_path("bindings")
-docs       := absolute_path("docs")
 
 openapi_schema  := absolute_path(contracts / "openapi/openapi.yaml")
 asyncapi_schema := absolute_path(contracts / "asyncapi/asyncapi.yaml")
@@ -16,7 +15,7 @@ _default:
     @just --list --unsorted
 
 # Generate all bindings & documentation
-generate: clean schemas bundle docs go ts
+generate: clean schemas bundle go
 
 # Generate OpenAPI schema
 schemas:
@@ -37,17 +36,8 @@ bundle:
 
 # Remove generated bindings
 clean:
-    rm -f {{openapi_schema}} 
-    rm -rf {{docs}}/*
+    rm -f {{openapi_schema}}
     rm -rf {{bindings}}/go/{openapi,asyncapi,schemas}
-    rm -rf {{bindings}}/ts/{openapi,asyncapi}
-
-# Generate documentation
-docs: bundle
-    cp {{generation}}/docs/scalar-template.html {{docs}}/openapi.html
-    sed -i "s|<doc-url>|{{openapi_bundle}}|g" {{docs}}/openapi.html
-    cp {{generation}}/docs/scalar-template.html {{docs}}/asyncapi.html
-    sed -i "s|<doc-url>|{{asyncapi_bundle}}|g" {{docs}}/asyncapi.html
 
 # Generate Go bindings
 go: go-openapi go-asyncapi go-schemas
@@ -80,32 +70,3 @@ go-schemas: bundle
         "$(sed 's/`/`+"`"+`/g' {{asyncapi_bundle}})" \
         > {{bindings}}/go/schemas/asyncapi.go
     gofmt -w {{bindings}}/go/schemas/*
-
-# Generate TypeScript bindings
-ts: ts-openapi ts-asyncapi
-
-# Generate TypeScript OpenAPI bindings
-ts-openapi: ts-openapi-types ts-openapi-client
-
-# Generate TypeScript AsyncAPI bindings
-ts-asyncapi: ts-asyncapi-types
-
-# Generate TypeScript OpenAPI types
-ts-openapi-types: bundle
-    mkdir -p {{bindings}}/ts/openapi
-    npx openapi-typescript {{openapi_bundle}} \
-        -o {{bindings}}/ts/openapi/openapi-typescript.d.ts
-
-# Generate TypeScript OpenAPI client
-ts-openapi-client: bundle
-    mkdir -p {{bindings}}/ts/openapi/client
-    npx @hey-api/openapi-ts -i {{openapi_bundle}} \
-                            -o {{bindings}}/ts/openapi/client \
-                            --plugins "@hey-api/client-fetch"
-
-# Generate TypeScript AsyncAPI types
-ts-asyncapi-types: bundle
-    mkdir -p {{bindings}}/ts/asyncapi/types
-    npx @asyncapi/cli generate models typescript \
-        {{asyncapi_bundle}} \
-        -o {{bindings}}/ts/asyncapi/types
