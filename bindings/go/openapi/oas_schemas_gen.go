@@ -2785,7 +2785,7 @@ func (s GetAlbumAssetOKImageJpeg) Read(p []byte) (n int, err error) {
 // GetAlbumAssetOKImageJpegHeaders wraps GetAlbumAssetOKImageJpeg with response headers.
 type GetAlbumAssetOKImageJpegHeaders struct {
 	CacheControl OptString
-	ETag         OptString
+	Etag         OptString
 	Response     GetAlbumAssetOKImageJpeg
 }
 
@@ -2794,9 +2794,9 @@ func (s *GetAlbumAssetOKImageJpegHeaders) GetCacheControl() OptString {
 	return s.CacheControl
 }
 
-// GetETag returns the value of ETag.
-func (s *GetAlbumAssetOKImageJpegHeaders) GetETag() OptString {
-	return s.ETag
+// GetEtag returns the value of Etag.
+func (s *GetAlbumAssetOKImageJpegHeaders) GetEtag() OptString {
+	return s.Etag
 }
 
 // GetResponse returns the value of Response.
@@ -2809,9 +2809,9 @@ func (s *GetAlbumAssetOKImageJpegHeaders) SetCacheControl(val OptString) {
 	s.CacheControl = val
 }
 
-// SetETag sets the value of ETag.
-func (s *GetAlbumAssetOKImageJpegHeaders) SetETag(val OptString) {
-	s.ETag = val
+// SetEtag sets the value of Etag.
+func (s *GetAlbumAssetOKImageJpegHeaders) SetEtag(val OptString) {
+	s.Etag = val
 }
 
 // SetResponse sets the value of Response.
@@ -2838,7 +2838,7 @@ func (s GetAlbumAssetOKImageJxl) Read(p []byte) (n int, err error) {
 // GetAlbumAssetOKImageJxlHeaders wraps GetAlbumAssetOKImageJxl with response headers.
 type GetAlbumAssetOKImageJxlHeaders struct {
 	CacheControl OptString
-	ETag         OptString
+	Etag         OptString
 	Response     GetAlbumAssetOKImageJxl
 }
 
@@ -2847,9 +2847,9 @@ func (s *GetAlbumAssetOKImageJxlHeaders) GetCacheControl() OptString {
 	return s.CacheControl
 }
 
-// GetETag returns the value of ETag.
-func (s *GetAlbumAssetOKImageJxlHeaders) GetETag() OptString {
-	return s.ETag
+// GetEtag returns the value of Etag.
+func (s *GetAlbumAssetOKImageJxlHeaders) GetEtag() OptString {
+	return s.Etag
 }
 
 // GetResponse returns the value of Response.
@@ -2862,9 +2862,9 @@ func (s *GetAlbumAssetOKImageJxlHeaders) SetCacheControl(val OptString) {
 	s.CacheControl = val
 }
 
-// SetETag sets the value of ETag.
-func (s *GetAlbumAssetOKImageJxlHeaders) SetETag(val OptString) {
-	s.ETag = val
+// SetEtag sets the value of Etag.
+func (s *GetAlbumAssetOKImageJxlHeaders) SetEtag(val OptString) {
+	s.Etag = val
 }
 
 // SetResponse sets the value of Response.
@@ -2891,7 +2891,7 @@ func (s GetAlbumAssetOKImagePNG) Read(p []byte) (n int, err error) {
 // GetAlbumAssetOKImagePNGHeaders wraps GetAlbumAssetOKImagePNG with response headers.
 type GetAlbumAssetOKImagePNGHeaders struct {
 	CacheControl OptString
-	ETag         OptString
+	Etag         OptString
 	Response     GetAlbumAssetOKImagePNG
 }
 
@@ -2900,9 +2900,9 @@ func (s *GetAlbumAssetOKImagePNGHeaders) GetCacheControl() OptString {
 	return s.CacheControl
 }
 
-// GetETag returns the value of ETag.
-func (s *GetAlbumAssetOKImagePNGHeaders) GetETag() OptString {
-	return s.ETag
+// GetEtag returns the value of Etag.
+func (s *GetAlbumAssetOKImagePNGHeaders) GetEtag() OptString {
+	return s.Etag
 }
 
 // GetResponse returns the value of Response.
@@ -2915,9 +2915,9 @@ func (s *GetAlbumAssetOKImagePNGHeaders) SetCacheControl(val OptString) {
 	s.CacheControl = val
 }
 
-// SetETag sets the value of ETag.
-func (s *GetAlbumAssetOKImagePNGHeaders) SetETag(val OptString) {
-	s.ETag = val
+// SetEtag sets the value of Etag.
+func (s *GetAlbumAssetOKImagePNGHeaders) SetEtag(val OptString) {
+	s.Etag = val
 }
 
 // SetResponse sets the value of Response.
@@ -2968,7 +2968,7 @@ func (s GetArtistAssetOKImageJpeg) Read(p []byte) (n int, err error) {
 // GetArtistAssetOKImageJpegHeaders wraps GetArtistAssetOKImageJpeg with response headers.
 type GetArtistAssetOKImageJpegHeaders struct {
 	CacheControl OptString
-	ETag         OptString
+	Etag         OptString
 	Response     GetArtistAssetOKImageJpeg
 }
 
@@ -2977,9 +2977,9 @@ func (s *GetArtistAssetOKImageJpegHeaders) GetCacheControl() OptString {
 	return s.CacheControl
 }
 
-// GetETag returns the value of ETag.
-func (s *GetArtistAssetOKImageJpegHeaders) GetETag() OptString {
-	return s.ETag
+// GetEtag returns the value of Etag.
+func (s *GetArtistAssetOKImageJpegHeaders) GetEtag() OptString {
+	return s.Etag
 }
 
 // GetResponse returns the value of Response.
@@ -2992,9 +2992,9 @@ func (s *GetArtistAssetOKImageJpegHeaders) SetCacheControl(val OptString) {
 	s.CacheControl = val
 }
 
-// SetETag sets the value of ETag.
-func (s *GetArtistAssetOKImageJpegHeaders) SetETag(val OptString) {
-	s.ETag = val
+// SetEtag sets the value of Etag.
+func (s *GetArtistAssetOKImageJpegHeaders) SetEtag(val OptString) {
+	s.Etag = val
 }
 
 // SetResponse sets the value of Response.
@@ -3021,7 +3021,7 @@ func (s GetArtistAssetOKImageJxl) Read(p []byte) (n int, err error) {
 // GetArtistAssetOKImageJxlHeaders wraps GetArtistAssetOKImageJxl with response headers.
 type GetArtistAssetOKImageJxlHeaders struct {
 	CacheControl OptString
-	ETag         OptString
+	Etag         OptString
 	Response     GetArtistAssetOKImageJxl
 }
 
@@ -3030,9 +3030,9 @@ func (s *GetArtistAssetOKImageJxlHeaders) GetCacheControl() OptString {
 	return s.CacheControl
 }
 
-// GetETag returns the value of ETag.
-func (s *GetArtistAssetOKImageJxlHeaders) GetETag() OptString {
-	return s.ETag
+// GetEtag returns the value of Etag.
+func (s *GetArtistAssetOKImageJxlHeaders) GetEtag() OptString {
+	return s.Etag
 }
 
 // GetResponse returns the value of Response.
@@ -3045,9 +3045,9 @@ func (s *GetArtistAssetOKImageJxlHeaders) SetCacheControl(val OptString) {
 	s.CacheControl = val
 }
 
-// SetETag sets the value of ETag.
-func (s *GetArtistAssetOKImageJxlHeaders) SetETag(val OptString) {
-	s.ETag = val
+// SetEtag sets the value of Etag.
+func (s *GetArtistAssetOKImageJxlHeaders) SetEtag(val OptString) {
+	s.Etag = val
 }
 
 // SetResponse sets the value of Response.
@@ -3074,7 +3074,7 @@ func (s GetArtistAssetOKImagePNG) Read(p []byte) (n int, err error) {
 // GetArtistAssetOKImagePNGHeaders wraps GetArtistAssetOKImagePNG with response headers.
 type GetArtistAssetOKImagePNGHeaders struct {
 	CacheControl OptString
-	ETag         OptString
+	Etag         OptString
 	Response     GetArtistAssetOKImagePNG
 }
 
@@ -3083,9 +3083,9 @@ func (s *GetArtistAssetOKImagePNGHeaders) GetCacheControl() OptString {
 	return s.CacheControl
 }
 
-// GetETag returns the value of ETag.
-func (s *GetArtistAssetOKImagePNGHeaders) GetETag() OptString {
-	return s.ETag
+// GetEtag returns the value of Etag.
+func (s *GetArtistAssetOKImagePNGHeaders) GetEtag() OptString {
+	return s.Etag
 }
 
 // GetResponse returns the value of Response.
@@ -3098,9 +3098,9 @@ func (s *GetArtistAssetOKImagePNGHeaders) SetCacheControl(val OptString) {
 	s.CacheControl = val
 }
 
-// SetETag sets the value of ETag.
-func (s *GetArtistAssetOKImagePNGHeaders) SetETag(val OptString) {
-	s.ETag = val
+// SetEtag sets the value of Etag.
+func (s *GetArtistAssetOKImagePNGHeaders) SetEtag(val OptString) {
+	s.Etag = val
 }
 
 // SetResponse sets the value of Response.
@@ -4141,7 +4141,7 @@ func (s GetUserAssetOKImageJpeg) Read(p []byte) (n int, err error) {
 // GetUserAssetOKImageJpegHeaders wraps GetUserAssetOKImageJpeg with response headers.
 type GetUserAssetOKImageJpegHeaders struct {
 	CacheControl OptString
-	ETag         OptString
+	Etag         OptString
 	Response     GetUserAssetOKImageJpeg
 }
 
@@ -4150,9 +4150,9 @@ func (s *GetUserAssetOKImageJpegHeaders) GetCacheControl() OptString {
 	return s.CacheControl
 }
 
-// GetETag returns the value of ETag.
-func (s *GetUserAssetOKImageJpegHeaders) GetETag() OptString {
-	return s.ETag
+// GetEtag returns the value of Etag.
+func (s *GetUserAssetOKImageJpegHeaders) GetEtag() OptString {
+	return s.Etag
 }
 
 // GetResponse returns the value of Response.
@@ -4165,9 +4165,9 @@ func (s *GetUserAssetOKImageJpegHeaders) SetCacheControl(val OptString) {
 	s.CacheControl = val
 }
 
-// SetETag sets the value of ETag.
-func (s *GetUserAssetOKImageJpegHeaders) SetETag(val OptString) {
-	s.ETag = val
+// SetEtag sets the value of Etag.
+func (s *GetUserAssetOKImageJpegHeaders) SetEtag(val OptString) {
+	s.Etag = val
 }
 
 // SetResponse sets the value of Response.
@@ -4194,7 +4194,7 @@ func (s GetUserAssetOKImageJxl) Read(p []byte) (n int, err error) {
 // GetUserAssetOKImageJxlHeaders wraps GetUserAssetOKImageJxl with response headers.
 type GetUserAssetOKImageJxlHeaders struct {
 	CacheControl OptString
-	ETag         OptString
+	Etag         OptString
 	Response     GetUserAssetOKImageJxl
 }
 
@@ -4203,9 +4203,9 @@ func (s *GetUserAssetOKImageJxlHeaders) GetCacheControl() OptString {
 	return s.CacheControl
 }
 
-// GetETag returns the value of ETag.
-func (s *GetUserAssetOKImageJxlHeaders) GetETag() OptString {
-	return s.ETag
+// GetEtag returns the value of Etag.
+func (s *GetUserAssetOKImageJxlHeaders) GetEtag() OptString {
+	return s.Etag
 }
 
 // GetResponse returns the value of Response.
@@ -4218,9 +4218,9 @@ func (s *GetUserAssetOKImageJxlHeaders) SetCacheControl(val OptString) {
 	s.CacheControl = val
 }
 
-// SetETag sets the value of ETag.
-func (s *GetUserAssetOKImageJxlHeaders) SetETag(val OptString) {
-	s.ETag = val
+// SetEtag sets the value of Etag.
+func (s *GetUserAssetOKImageJxlHeaders) SetEtag(val OptString) {
+	s.Etag = val
 }
 
 // SetResponse sets the value of Response.
@@ -4247,7 +4247,7 @@ func (s GetUserAssetOKImagePNG) Read(p []byte) (n int, err error) {
 // GetUserAssetOKImagePNGHeaders wraps GetUserAssetOKImagePNG with response headers.
 type GetUserAssetOKImagePNGHeaders struct {
 	CacheControl OptString
-	ETag         OptString
+	Etag         OptString
 	Response     GetUserAssetOKImagePNG
 }
 
@@ -4256,9 +4256,9 @@ func (s *GetUserAssetOKImagePNGHeaders) GetCacheControl() OptString {
 	return s.CacheControl
 }
 
-// GetETag returns the value of ETag.
-func (s *GetUserAssetOKImagePNGHeaders) GetETag() OptString {
-	return s.ETag
+// GetEtag returns the value of Etag.
+func (s *GetUserAssetOKImagePNGHeaders) GetEtag() OptString {
+	return s.Etag
 }
 
 // GetResponse returns the value of Response.
@@ -4271,9 +4271,9 @@ func (s *GetUserAssetOKImagePNGHeaders) SetCacheControl(val OptString) {
 	s.CacheControl = val
 }
 
-// SetETag sets the value of ETag.
-func (s *GetUserAssetOKImagePNGHeaders) SetETag(val OptString) {
-	s.ETag = val
+// SetEtag sets the value of Etag.
+func (s *GetUserAssetOKImagePNGHeaders) SetEtag(val OptString) {
+	s.Etag = val
 }
 
 // SetResponse sets the value of Response.

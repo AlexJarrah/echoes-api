@@ -4159,16 +4159,16 @@ func decodeGetAlbumAssetResponse(resp *http.Response) (res GetAlbumAssetRes, _ e
 					return res, errors.Wrap(err, "parse Cache-Control header")
 				}
 			}
-			// Parse "ETag" header.
+			// Parse "Etag" header.
 			{
 				cfg := uri.HeaderParameterDecodingConfig{
-					Name:    "ETag",
+					Name:    "Etag",
 					Explode: false,
 				}
 				if err := func() error {
 					if err := h.HasParam(cfg); err == nil {
 						if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
-							var wrapperDotETagVal string
+							var wrapperDotEtagVal string
 							if err := func() error {
 								val, err := d.DecodeValue()
 								if err != nil {
@@ -4180,12 +4180,12 @@ func decodeGetAlbumAssetResponse(resp *http.Response) (res GetAlbumAssetRes, _ e
 									return err
 								}
 
-								wrapperDotETagVal = c
+								wrapperDotEtagVal = c
 								return nil
 							}(); err != nil {
 								return err
 							}
-							wrapper.ETag.SetTo(wrapperDotETagVal)
+							wrapper.Etag.SetTo(wrapperDotEtagVal)
 							return nil
 						}); err != nil {
 							return err
@@ -4193,7 +4193,7 @@ func decodeGetAlbumAssetResponse(resp *http.Response) (res GetAlbumAssetRes, _ e
 					}
 					return nil
 				}(); err != nil {
-					return res, errors.Wrap(err, "parse ETag header")
+					return res, errors.Wrap(err, "parse Etag header")
 				}
 			}
 			return &wrapper, nil
@@ -4245,16 +4245,16 @@ func decodeGetAlbumAssetResponse(resp *http.Response) (res GetAlbumAssetRes, _ e
 					return res, errors.Wrap(err, "parse Cache-Control header")
 				}
 			}
-			// Parse "ETag" header.
+			// Parse "Etag" header.
 			{
 				cfg := uri.HeaderParameterDecodingConfig{
-					Name:    "ETag",
+					Name:    "Etag",
 					Explode: false,
 				}
 				if err := func() error {
 					if err := h.HasParam(cfg); err == nil {
 						if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
-							var wrapperDotETagVal string
+							var wrapperDotEtagVal string
 							if err := func() error {
 								val, err := d.DecodeValue()
 								if err != nil {
@@ -4266,12 +4266,12 @@ func decodeGetAlbumAssetResponse(resp *http.Response) (res GetAlbumAssetRes, _ e
 									return err
 								}
 
-								wrapperDotETagVal = c
+								wrapperDotEtagVal = c
 								return nil
 							}(); err != nil {
 								return err
 							}
-							wrapper.ETag.SetTo(wrapperDotETagVal)
+							wrapper.Etag.SetTo(wrapperDotEtagVal)
 							return nil
 						}); err != nil {
 							return err
@@ -4279,7 +4279,7 @@ func decodeGetAlbumAssetResponse(resp *http.Response) (res GetAlbumAssetRes, _ e
 					}
 					return nil
 				}(); err != nil {
-					return res, errors.Wrap(err, "parse ETag header")
+					return res, errors.Wrap(err, "parse Etag header")
 				}
 			}
 			return &wrapper, nil
@@ -4331,16 +4331,16 @@ func decodeGetAlbumAssetResponse(resp *http.Response) (res GetAlbumAssetRes, _ e
 					return res, errors.Wrap(err, "parse Cache-Control header")
 				}
 			}
-			// Parse "ETag" header.
+			// Parse "Etag" header.
 			{
 				cfg := uri.HeaderParameterDecodingConfig{
-					Name:    "ETag",
+					Name:    "Etag",
 					Explode: false,
 				}
 				if err := func() error {
 					if err := h.HasParam(cfg); err == nil {
 						if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
-							var wrapperDotETagVal string
+							var wrapperDotEtagVal string
 							if err := func() error {
 								val, err := d.DecodeValue()
 								if err != nil {
@@ -4352,12 +4352,12 @@ func decodeGetAlbumAssetResponse(resp *http.Response) (res GetAlbumAssetRes, _ e
 									return err
 								}
 
-								wrapperDotETagVal = c
+								wrapperDotEtagVal = c
 								return nil
 							}(); err != nil {
 								return err
 							}
-							wrapper.ETag.SetTo(wrapperDotETagVal)
+							wrapper.Etag.SetTo(wrapperDotEtagVal)
 							return nil
 						}); err != nil {
 							return err
@@ -4365,7 +4365,7 @@ func decodeGetAlbumAssetResponse(resp *http.Response) (res GetAlbumAssetRes, _ e
 					}
 					return nil
 				}(); err != nil {
-					return res, errors.Wrap(err, "parse ETag header")
+					return res, errors.Wrap(err, "parse Etag header")
 				}
 			}
 			return &wrapper, nil
@@ -4684,16 +4684,16 @@ func decodeGetArtistAssetResponse(resp *http.Response) (res GetArtistAssetRes, _
 					return res, errors.Wrap(err, "parse Cache-Control header")
 				}
 			}
-			// Parse "ETag" header.
+			// Parse "Etag" header.
 			{
 				cfg := uri.HeaderParameterDecodingConfig{
-					Name:    "ETag",
+					Name:    "Etag",
 					Explode: false,
 				}
 				if err := func() error {
 					if err := h.HasParam(cfg); err == nil {
 						if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
-							var wrapperDotETagVal string
+							var wrapperDotEtagVal string
 							if err := func() error {
 								val, err := d.DecodeValue()
 								if err != nil {
@@ -4705,12 +4705,12 @@ func decodeGetArtistAssetResponse(resp *http.Response) (res GetArtistAssetRes, _
 									return err
 								}
 
-								wrapperDotETagVal = c
+								wrapperDotEtagVal = c
 								return nil
 							}(); err != nil {
 								return err
 							}
-							wrapper.ETag.SetTo(wrapperDotETagVal)
+							wrapper.Etag.SetTo(wrapperDotEtagVal)
 							return nil
 						}); err != nil {
 							return err
@@ -4718,7 +4718,7 @@ func decodeGetArtistAssetResponse(resp *http.Response) (res GetArtistAssetRes, _
 					}
 					return nil
 				}(); err != nil {
-					return res, errors.Wrap(err, "parse ETag header")
+					return res, errors.Wrap(err, "parse Etag header")
 				}
 			}
 			return &wrapper, nil
@@ -4770,16 +4770,16 @@ func decodeGetArtistAssetResponse(resp *http.Response) (res GetArtistAssetRes, _
 					return res, errors.Wrap(err, "parse Cache-Control header")
 				}
 			}
-			// Parse "ETag" header.
+			// Parse "Etag" header.
 			{
 				cfg := uri.HeaderParameterDecodingConfig{
-					Name:    "ETag",
+					Name:    "Etag",
 					Explode: false,
 				}
 				if err := func() error {
 					if err := h.HasParam(cfg); err == nil {
 						if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
-							var wrapperDotETagVal string
+							var wrapperDotEtagVal string
 							if err := func() error {
 								val, err := d.DecodeValue()
 								if err != nil {
@@ -4791,12 +4791,12 @@ func decodeGetArtistAssetResponse(resp *http.Response) (res GetArtistAssetRes, _
 									return err
 								}
 
-								wrapperDotETagVal = c
+								wrapperDotEtagVal = c
 								return nil
 							}(); err != nil {
 								return err
 							}
-							wrapper.ETag.SetTo(wrapperDotETagVal)
+							wrapper.Etag.SetTo(wrapperDotEtagVal)
 							return nil
 						}); err != nil {
 							return err
@@ -4804,7 +4804,7 @@ func decodeGetArtistAssetResponse(resp *http.Response) (res GetArtistAssetRes, _
 					}
 					return nil
 				}(); err != nil {
-					return res, errors.Wrap(err, "parse ETag header")
+					return res, errors.Wrap(err, "parse Etag header")
 				}
 			}
 			return &wrapper, nil
@@ -4856,16 +4856,16 @@ func decodeGetArtistAssetResponse(resp *http.Response) (res GetArtistAssetRes, _
 					return res, errors.Wrap(err, "parse Cache-Control header")
 				}
 			}
-			// Parse "ETag" header.
+			// Parse "Etag" header.
 			{
 				cfg := uri.HeaderParameterDecodingConfig{
-					Name:    "ETag",
+					Name:    "Etag",
 					Explode: false,
 				}
 				if err := func() error {
 					if err := h.HasParam(cfg); err == nil {
 						if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
-							var wrapperDotETagVal string
+							var wrapperDotEtagVal string
 							if err := func() error {
 								val, err := d.DecodeValue()
 								if err != nil {
@@ -4877,12 +4877,12 @@ func decodeGetArtistAssetResponse(resp *http.Response) (res GetArtistAssetRes, _
 									return err
 								}
 
-								wrapperDotETagVal = c
+								wrapperDotEtagVal = c
 								return nil
 							}(); err != nil {
 								return err
 							}
-							wrapper.ETag.SetTo(wrapperDotETagVal)
+							wrapper.Etag.SetTo(wrapperDotEtagVal)
 							return nil
 						}); err != nil {
 							return err
@@ -4890,7 +4890,7 @@ func decodeGetArtistAssetResponse(resp *http.Response) (res GetArtistAssetRes, _
 					}
 					return nil
 				}(); err != nil {
-					return res, errors.Wrap(err, "parse ETag header")
+					return res, errors.Wrap(err, "parse Etag header")
 				}
 			}
 			return &wrapper, nil
@@ -9409,16 +9409,16 @@ func decodeGetUserAssetResponse(resp *http.Response) (res GetUserAssetRes, _ err
 					return res, errors.Wrap(err, "parse Cache-Control header")
 				}
 			}
-			// Parse "ETag" header.
+			// Parse "Etag" header.
 			{
 				cfg := uri.HeaderParameterDecodingConfig{
-					Name:    "ETag",
+					Name:    "Etag",
 					Explode: false,
 				}
 				if err := func() error {
 					if err := h.HasParam(cfg); err == nil {
 						if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
-							var wrapperDotETagVal string
+							var wrapperDotEtagVal string
 							if err := func() error {
 								val, err := d.DecodeValue()
 								if err != nil {
@@ -9430,12 +9430,12 @@ func decodeGetUserAssetResponse(resp *http.Response) (res GetUserAssetRes, _ err
 									return err
 								}
 
-								wrapperDotETagVal = c
+								wrapperDotEtagVal = c
 								return nil
 							}(); err != nil {
 								return err
 							}
-							wrapper.ETag.SetTo(wrapperDotETagVal)
+							wrapper.Etag.SetTo(wrapperDotEtagVal)
 							return nil
 						}); err != nil {
 							return err
@@ -9443,7 +9443,7 @@ func decodeGetUserAssetResponse(resp *http.Response) (res GetUserAssetRes, _ err
 					}
 					return nil
 				}(); err != nil {
-					return res, errors.Wrap(err, "parse ETag header")
+					return res, errors.Wrap(err, "parse Etag header")
 				}
 			}
 			return &wrapper, nil
@@ -9495,16 +9495,16 @@ func decodeGetUserAssetResponse(resp *http.Response) (res GetUserAssetRes, _ err
 					return res, errors.Wrap(err, "parse Cache-Control header")
 				}
 			}
-			// Parse "ETag" header.
+			// Parse "Etag" header.
 			{
 				cfg := uri.HeaderParameterDecodingConfig{
-					Name:    "ETag",
+					Name:    "Etag",
 					Explode: false,
 				}
 				if err := func() error {
 					if err := h.HasParam(cfg); err == nil {
 						if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
-							var wrapperDotETagVal string
+							var wrapperDotEtagVal string
 							if err := func() error {
 								val, err := d.DecodeValue()
 								if err != nil {
@@ -9516,12 +9516,12 @@ func decodeGetUserAssetResponse(resp *http.Response) (res GetUserAssetRes, _ err
 									return err
 								}
 
-								wrapperDotETagVal = c
+								wrapperDotEtagVal = c
 								return nil
 							}(); err != nil {
 								return err
 							}
-							wrapper.ETag.SetTo(wrapperDotETagVal)
+							wrapper.Etag.SetTo(wrapperDotEtagVal)
 							return nil
 						}); err != nil {
 							return err
@@ -9529,7 +9529,7 @@ func decodeGetUserAssetResponse(resp *http.Response) (res GetUserAssetRes, _ err
 					}
 					return nil
 				}(); err != nil {
-					return res, errors.Wrap(err, "parse ETag header")
+					return res, errors.Wrap(err, "parse Etag header")
 				}
 			}
 			return &wrapper, nil
@@ -9581,16 +9581,16 @@ func decodeGetUserAssetResponse(resp *http.Response) (res GetUserAssetRes, _ err
 					return res, errors.Wrap(err, "parse Cache-Control header")
 				}
 			}
-			// Parse "ETag" header.
+			// Parse "Etag" header.
 			{
 				cfg := uri.HeaderParameterDecodingConfig{
-					Name:    "ETag",
+					Name:    "Etag",
 					Explode: false,
 				}
 				if err := func() error {
 					if err := h.HasParam(cfg); err == nil {
 						if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
-							var wrapperDotETagVal string
+							var wrapperDotEtagVal string
 							if err := func() error {
 								val, err := d.DecodeValue()
 								if err != nil {
@@ -9602,12 +9602,12 @@ func decodeGetUserAssetResponse(resp *http.Response) (res GetUserAssetRes, _ err
 									return err
 								}
 
-								wrapperDotETagVal = c
+								wrapperDotEtagVal = c
 								return nil
 							}(); err != nil {
 								return err
 							}
-							wrapper.ETag.SetTo(wrapperDotETagVal)
+							wrapper.Etag.SetTo(wrapperDotEtagVal)
 							return nil
 						}); err != nil {
 							return err
@@ -9615,7 +9615,7 @@ func decodeGetUserAssetResponse(resp *http.Response) (res GetUserAssetRes, _ err
 					}
 					return nil
 				}(); err != nil {
-					return res, errors.Wrap(err, "parse ETag header")
+					return res, errors.Wrap(err, "parse Etag header")
 				}
 			}
 			return &wrapper, nil

@@ -1680,19 +1680,19 @@ func encodeGetAlbumAssetResponse(response GetAlbumAssetRes, w http.ResponseWrite
 					return errors.Wrap(err, "encode Cache-Control header")
 				}
 			}
-			// Encode "ETag" header.
+			// Encode "Etag" header.
 			{
 				cfg := uri.HeaderParameterEncodingConfig{
-					Name:    "ETag",
+					Name:    "Etag",
 					Explode: false,
 				}
 				if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
-					if val, ok := response.ETag.Get(); ok {
+					if val, ok := response.Etag.Get(); ok {
 						return e.EncodeValue(conv.StringToString(val))
 					}
 					return nil
 				}); err != nil {
-					return errors.Wrap(err, "encode ETag header")
+					return errors.Wrap(err, "encode Etag header")
 				}
 			}
 		}
@@ -1729,19 +1729,19 @@ func encodeGetAlbumAssetResponse(response GetAlbumAssetRes, w http.ResponseWrite
 					return errors.Wrap(err, "encode Cache-Control header")
 				}
 			}
-			// Encode "ETag" header.
+			// Encode "Etag" header.
 			{
 				cfg := uri.HeaderParameterEncodingConfig{
-					Name:    "ETag",
+					Name:    "Etag",
 					Explode: false,
 				}
 				if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
-					if val, ok := response.ETag.Get(); ok {
+					if val, ok := response.Etag.Get(); ok {
 						return e.EncodeValue(conv.StringToString(val))
 					}
 					return nil
 				}); err != nil {
-					return errors.Wrap(err, "encode ETag header")
+					return errors.Wrap(err, "encode Etag header")
 				}
 			}
 		}
@@ -1778,19 +1778,19 @@ func encodeGetAlbumAssetResponse(response GetAlbumAssetRes, w http.ResponseWrite
 					return errors.Wrap(err, "encode Cache-Control header")
 				}
 			}
-			// Encode "ETag" header.
+			// Encode "Etag" header.
 			{
 				cfg := uri.HeaderParameterEncodingConfig{
-					Name:    "ETag",
+					Name:    "Etag",
 					Explode: false,
 				}
 				if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
-					if val, ok := response.ETag.Get(); ok {
+					if val, ok := response.Etag.Get(); ok {
 						return e.EncodeValue(conv.StringToString(val))
 					}
 					return nil
 				}); err != nil {
-					return errors.Wrap(err, "encode ETag header")
+					return errors.Wrap(err, "encode Etag header")
 				}
 			}
 		}
@@ -1927,19 +1927,19 @@ func encodeGetArtistAssetResponse(response GetArtistAssetRes, w http.ResponseWri
 					return errors.Wrap(err, "encode Cache-Control header")
 				}
 			}
-			// Encode "ETag" header.
+			// Encode "Etag" header.
 			{
 				cfg := uri.HeaderParameterEncodingConfig{
-					Name:    "ETag",
+					Name:    "Etag",
 					Explode: false,
 				}
 				if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
-					if val, ok := response.ETag.Get(); ok {
+					if val, ok := response.Etag.Get(); ok {
 						return e.EncodeValue(conv.StringToString(val))
 					}
 					return nil
 				}); err != nil {
-					return errors.Wrap(err, "encode ETag header")
+					return errors.Wrap(err, "encode Etag header")
 				}
 			}
 		}
@@ -1976,19 +1976,19 @@ func encodeGetArtistAssetResponse(response GetArtistAssetRes, w http.ResponseWri
 					return errors.Wrap(err, "encode Cache-Control header")
 				}
 			}
-			// Encode "ETag" header.
+			// Encode "Etag" header.
 			{
 				cfg := uri.HeaderParameterEncodingConfig{
-					Name:    "ETag",
+					Name:    "Etag",
 					Explode: false,
 				}
 				if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
-					if val, ok := response.ETag.Get(); ok {
+					if val, ok := response.Etag.Get(); ok {
 						return e.EncodeValue(conv.StringToString(val))
 					}
 					return nil
 				}); err != nil {
-					return errors.Wrap(err, "encode ETag header")
+					return errors.Wrap(err, "encode Etag header")
 				}
 			}
 		}
@@ -2025,19 +2025,19 @@ func encodeGetArtistAssetResponse(response GetArtistAssetRes, w http.ResponseWri
 					return errors.Wrap(err, "encode Cache-Control header")
 				}
 			}
-			// Encode "ETag" header.
+			// Encode "Etag" header.
 			{
 				cfg := uri.HeaderParameterEncodingConfig{
-					Name:    "ETag",
+					Name:    "Etag",
 					Explode: false,
 				}
 				if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
-					if val, ok := response.ETag.Get(); ok {
+					if val, ok := response.Etag.Get(); ok {
 						return e.EncodeValue(conv.StringToString(val))
 					}
 					return nil
 				}); err != nil {
-					return errors.Wrap(err, "encode ETag header")
+					return errors.Wrap(err, "encode Etag header")
 				}
 			}
 		}
@@ -3941,19 +3941,19 @@ func encodeGetUserAssetResponse(response GetUserAssetRes, w http.ResponseWriter,
 					return errors.Wrap(err, "encode Cache-Control header")
 				}
 			}
-			// Encode "ETag" header.
+			// Encode "Etag" header.
 			{
 				cfg := uri.HeaderParameterEncodingConfig{
-					Name:    "ETag",
+					Name:    "Etag",
 					Explode: false,
 				}
 				if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
-					if val, ok := response.ETag.Get(); ok {
+					if val, ok := response.Etag.Get(); ok {
 						return e.EncodeValue(conv.StringToString(val))
 					}
 					return nil
 				}); err != nil {
-					return errors.Wrap(err, "encode ETag header")
+					return errors.Wrap(err, "encode Etag header")
 				}
 			}
 		}
@@ -3990,19 +3990,19 @@ func encodeGetUserAssetResponse(response GetUserAssetRes, w http.ResponseWriter,
 					return errors.Wrap(err, "encode Cache-Control header")
 				}
 			}
-			// Encode "ETag" header.
+			// Encode "Etag" header.
 			{
 				cfg := uri.HeaderParameterEncodingConfig{
-					Name:    "ETag",
+					Name:    "Etag",
 					Explode: false,
 				}
 				if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
-					if val, ok := response.ETag.Get(); ok {
+					if val, ok := response.Etag.Get(); ok {
 						return e.EncodeValue(conv.StringToString(val))
 					}
 					return nil
 				}); err != nil {
-					return errors.Wrap(err, "encode ETag header")
+					return errors.Wrap(err, "encode Etag header")
 				}
 			}
 		}
@@ -4039,19 +4039,19 @@ func encodeGetUserAssetResponse(response GetUserAssetRes, w http.ResponseWriter,
 					return errors.Wrap(err, "encode Cache-Control header")
 				}
 			}
-			// Encode "ETag" header.
+			// Encode "Etag" header.
 			{
 				cfg := uri.HeaderParameterEncodingConfig{
-					Name:    "ETag",
+					Name:    "Etag",
 					Explode: false,
 				}
 				if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
-					if val, ok := response.ETag.Get(); ok {
+					if val, ok := response.Etag.Get(); ok {
 						return e.EncodeValue(conv.StringToString(val))
 					}
 					return nil
 				}); err != nil {
-					return errors.Wrap(err, "encode ETag header")
+					return errors.Wrap(err, "encode Etag header")
 				}
 			}
 		}

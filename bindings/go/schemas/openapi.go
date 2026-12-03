@@ -160,7 +160,7 @@ paths:
               description: Caching directive for the client/CDN
               schema:
                 type: string
-            ETag:
+            Etag:
               description: Entity tag for validation/conditional requests
               schema:
                 type: string
@@ -201,7 +201,7 @@ paths:
               description: Caching directive for the client/CDN
               schema:
                 type: string
-            ETag:
+            Etag:
               description: Entity tag for validation/conditional requests
               schema:
                 type: string
@@ -301,7 +301,7 @@ paths:
               description: Caching directive for the client/CDN
               schema:
                 type: string
-            ETag:
+            Etag:
               description: Entity tag for validation/conditional requests
               schema:
                 type: string
