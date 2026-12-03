@@ -112,6 +112,12 @@ type Handler interface {
 	//
 	// DELETE /api/assets/users/{asset_id}
 	DeleteUserAsset(ctx context.Context, params DeleteUserAssetParams) (DeleteUserAssetRes, error)
+	// DiscoverPlaylists implements discoverPlaylists operation.
+	//
+	// Returns playlists the authenticated user is allowed to see.
+	//
+	// POST /api/playlists/discover
+	DiscoverPlaylists(ctx context.Context, req *DiscoverPlaylistsRequest) (DiscoverPlaylistsRes, error)
 	// EditGroup implements editGroup operation.
 	//
 	// Edit a group.

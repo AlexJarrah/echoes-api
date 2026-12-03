@@ -171,6 +171,15 @@ func (UnimplementedHandler) DeleteUserAsset(ctx context.Context, params DeleteUs
 	return r, ht.ErrNotImplemented
 }
 
+// DiscoverPlaylists implements discoverPlaylists operation.
+//
+// Returns playlists the authenticated user is allowed to see.
+//
+// POST /api/playlists/discover
+func (UnimplementedHandler) DiscoverPlaylists(ctx context.Context, req *DiscoverPlaylistsRequest) (r DiscoverPlaylistsRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // EditGroup implements editGroup operation.
 //
 // Edit a group.

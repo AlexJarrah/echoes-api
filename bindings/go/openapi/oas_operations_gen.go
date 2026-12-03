@@ -24,6 +24,7 @@ const (
 	DeletePlaylistRoleOperation        OperationName = "DeletePlaylistRole"
 	DeletePlaylistTrackOperation       OperationName = "DeletePlaylistTrack"
 	DeleteUserAssetOperation           OperationName = "DeleteUserAsset"
+	DiscoverPlaylistsOperation         OperationName = "DiscoverPlaylists"
 	EditGroupOperation                 OperationName = "EditGroup"
 	EditMessageOperation               OperationName = "EditMessage"
 	EditPlaylistOperation              OperationName = "EditPlaylist"

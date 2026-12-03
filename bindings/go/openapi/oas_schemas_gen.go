@@ -2275,6 +2275,97 @@ type DeleteUserAssetUnauthorized ErrorResponse
 
 func (*DeleteUserAssetUnauthorized) deleteUserAssetRes() {}
 
+type DiscoverPlaylistsBadRequest ErrorResponse
+
+func (*DiscoverPlaylistsBadRequest) discoverPlaylistsRes() {}
+
+type DiscoverPlaylistsInternalServerError ErrorResponse
+
+func (*DiscoverPlaylistsInternalServerError) discoverPlaylistsRes() {}
+
+// Ref: #/components/schemas/DiscoverPlaylistsRequest
+type DiscoverPlaylistsRequest struct {
+	// Visibility tiers to include. Results are ordered by tier: most private to least.
+	Scopes []Visibility `json:"scopes"`
+	// Maximum number of playlists to return.
+	Limit  OptUint16    `json:"limit"`
+	Cursor OptNilString `json:"cursor"`
+	// Filter playlists by ID.
+	Exclude []uuid.UUID `json:"exclude"`
+}
+
+// GetScopes returns the value of Scopes.
+func (s *DiscoverPlaylistsRequest) GetScopes() []Visibility {
+	return s.Scopes
+}
+
+// GetLimit returns the value of Limit.
+func (s *DiscoverPlaylistsRequest) GetLimit() OptUint16 {
+	return s.Limit
+}
+
+// GetCursor returns the value of Cursor.
+func (s *DiscoverPlaylistsRequest) GetCursor() OptNilString {
+	return s.Cursor
+}
+
+// GetExclude returns the value of Exclude.
+func (s *DiscoverPlaylistsRequest) GetExclude() []uuid.UUID {
+	return s.Exclude
+}
+
+// SetScopes sets the value of Scopes.
+func (s *DiscoverPlaylistsRequest) SetScopes(val []Visibility) {
+	s.Scopes = val
+}
+
+// SetLimit sets the value of Limit.
+func (s *DiscoverPlaylistsRequest) SetLimit(val OptUint16) {
+	s.Limit = val
+}
+
+// SetCursor sets the value of Cursor.
+func (s *DiscoverPlaylistsRequest) SetCursor(val OptNilString) {
+	s.Cursor = val
+}
+
+// SetExclude sets the value of Exclude.
+func (s *DiscoverPlaylistsRequest) SetExclude(val []uuid.UUID) {
+	s.Exclude = val
+}
+
+// Ref: #/components/schemas/DiscoverPlaylistsResponse
+type DiscoverPlaylistsResponse struct {
+	Playlists  []Playlist   `json:"playlists"`
+	NextCursor OptNilString `json:"next_cursor"`
+}
+
+// GetPlaylists returns the value of Playlists.
+func (s *DiscoverPlaylistsResponse) GetPlaylists() []Playlist {
+	return s.Playlists
+}
+
+// GetNextCursor returns the value of NextCursor.
+func (s *DiscoverPlaylistsResponse) GetNextCursor() OptNilString {
+	return s.NextCursor
+}
+
+// SetPlaylists sets the value of Playlists.
+func (s *DiscoverPlaylistsResponse) SetPlaylists(val []Playlist) {
+	s.Playlists = val
+}
+
+// SetNextCursor sets the value of NextCursor.
+func (s *DiscoverPlaylistsResponse) SetNextCursor(val OptNilString) {
+	s.NextCursor = val
+}
+
+func (*DiscoverPlaylistsResponse) discoverPlaylistsRes() {}
+
+type DiscoverPlaylistsUnauthorized ErrorResponse
+
+func (*DiscoverPlaylistsUnauthorized) discoverPlaylistsRes() {}
+
 type EditGroupBadRequest ErrorResponse
 
 func (*EditGroupBadRequest) editGroupRes() {}

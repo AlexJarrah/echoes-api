@@ -53,6 +53,7 @@ var operationRolesCookieAuth = map[string][]string{
 	DeletePlaylistRoleOperation:        []string{},
 	DeletePlaylistTrackOperation:       []string{},
 	DeleteUserAssetOperation:           []string{},
+	DiscoverPlaylistsOperation:         []string{},
 	EditGroupOperation:                 []string{},
 	EditMessageOperation:               []string{},
 	EditPlaylistOperation:              []string{},

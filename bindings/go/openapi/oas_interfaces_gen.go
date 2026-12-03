@@ -73,6 +73,10 @@ type DeleteUserAssetRes interface {
 	deleteUserAssetRes()
 }
 
+type DiscoverPlaylistsRes interface {
+	discoverPlaylistsRes()
+}
+
 type EditGroupRes interface {
 	editGroupRes()
 }

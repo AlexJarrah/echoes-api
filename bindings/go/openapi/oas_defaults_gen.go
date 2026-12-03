@@ -23,6 +23,32 @@ func (s *ArtistPlayStatisticsQuery) setDefaults() {
 }
 
 // setDefaults set default value of fields.
+func (s *DiscoverPlaylistsRequest) setDefaults() {
+	{
+		var defaultVal0 []Visibility
+		{
+			var defaultVal0Elem Visibility
+
+			val := Visibility(1)
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem Visibility
+
+			val := Visibility(2)
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		s.Scopes = defaultVal0
+	}
+	{
+		val := uint16(25)
+		s.Limit.SetTo(val)
+	}
+}
+
+// setDefaults set default value of fields.
 func (s *LibraryAddAlbum) setDefaults() {
 	{
 		val := bool(false)

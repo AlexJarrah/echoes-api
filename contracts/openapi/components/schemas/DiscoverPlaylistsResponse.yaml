@@ -1,0 +1,12 @@
+DiscoverPlaylistsResponse:
+  type: object
+  required:
+    - playlists
+  properties:
+    playlists:
+      type: array
+      items:
+        $ref: "#/components/schemas/Playlist"
+    next_cursor:
+      type: string
+      nullable: true

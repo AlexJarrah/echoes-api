@@ -1553,6 +1553,34 @@ paths:
           $ref: '#/components/responses/NotFound'
         '500':
           $ref: '#/components/responses/InternalServerError'
+  /api/playlists/discover:
+    post:
+      summary: Discover playlists from friends and the public
+      description: Returns playlists the authenticated user is allowed to see.
+      operationId: discoverPlaylists
+      tags:
+        - Playlists
+      security:
+        - CookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DiscoverPlaylistsRequest'
+      responses:
+        '200':
+          description: Playlists retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DiscoverPlaylistsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
   /api/playlists/{playlist_id}/roles/{user_id}:
     patch:
       summary: Update a playlist role
@@ -3774,6 +3802,50 @@ components:
         seconds:
           type: integer
           format: uint64
+    DiscoverPlaylistsRequest:
+      type: object
+      properties:
+        scopes:
+          type: array
+          uniqueItems: true
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/Visibility'
+          default:
+            - 1
+            - 2
+          description: |
+            Visibility tiers to include. Results are ordered by
+            tier: most private to least.
+        limit:
+          type: integer
+          format: uint16
+          minimum: 1
+          maximum: 100
+          default: 25
+          description: Maximum number of playlists to return.
+        cursor:
+          type: string
+          nullable: true
+        exclude:
+          type: array
+          maxItems: 100
+          items:
+            type: string
+            format: uuid
+          description: Filter playlists by ID.
+    DiscoverPlaylistsResponse:
+      type: object
+      required:
+        - playlists
+      properties:
+        playlists:
+          type: array
+          items:
+            $ref: '#/components/schemas/Playlist'
+        next_cursor:
+          type: string
+          nullable: true
     EditGroupRequest:
       type: object
       properties:
