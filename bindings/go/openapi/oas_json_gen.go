@@ -8629,6 +8629,12 @@ func (s *DiscoverPlaylistsRequest) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *DiscoverPlaylistsRequest) encodeFields(e *jx.Encoder) {
 	{
+		if s.Existing.Set {
+			e.FieldStart("existing")
+			s.Existing.Encode(e)
+		}
+	}
+	{
 		if s.Scopes != nil {
 			e.FieldStart("scopes")
 			e.ArrStart()
@@ -8645,28 +8651,18 @@ func (s *DiscoverPlaylistsRequest) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-		if s.Cursor.Set {
-			e.FieldStart("cursor")
-			s.Cursor.Encode(e)
-		}
-	}
-	{
-		if s.Exclude != nil {
-			e.FieldStart("exclude")
-			e.ArrStart()
-			for _, elem := range s.Exclude {
-				json.EncodeUUIDOf(e, elem)
-			}
-			e.ArrEnd()
+		if s.Offset.Set {
+			e.FieldStart("offset")
+			s.Offset.Encode(e)
 		}
 	}
 }
 
 var jsonFieldsNameOfDiscoverPlaylistsRequest = [4]string{
-	0: "scopes",
-	1: "limit",
-	2: "cursor",
-	3: "exclude",
+	0: "existing",
+	1: "scopes",
+	2: "limit",
+	3: "offset",
 }
 
 // Decode decodes DiscoverPlaylistsRequest from json.
@@ -8678,6 +8674,16 @@ func (s *DiscoverPlaylistsRequest) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
+		case "existing":
+			if err := func() error {
+				s.Existing.Reset()
+				if err := s.Existing.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"existing\"")
+			}
 		case "scopes":
 			if err := func() error {
 				s.Scopes = make([]Visibility, 0)
@@ -8705,34 +8711,15 @@ func (s *DiscoverPlaylistsRequest) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"limit\"")
 			}
-		case "cursor":
+		case "offset":
 			if err := func() error {
-				s.Cursor.Reset()
-				if err := s.Cursor.Decode(d); err != nil {
+				s.Offset.Reset()
+				if err := s.Offset.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"cursor\"")
-			}
-		case "exclude":
-			if err := func() error {
-				s.Exclude = make([]uuid.UUID, 0)
-				if err := d.Arr(func(d *jx.Decoder) error {
-					var elem uuid.UUID
-					v, err := json.DecodeUUIDOf[uuid.UUID](d)
-					elem = v
-					if err != nil {
-						return err
-					}
-					s.Exclude = append(s.Exclude, elem)
-					return nil
-				}); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"exclude\"")
+				return errors.Wrap(err, "decode field \"offset\"")
 			}
 		default:
 			return d.Skip()
@@ -8759,6 +8746,131 @@ func (s *DiscoverPlaylistsRequest) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
+func (s *DiscoverPlaylistsRequestExisting) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *DiscoverPlaylistsRequestExisting) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("ids")
+		e.ArrStart()
+		for _, elem := range s.Ids {
+			json.EncodeUUIDOf(e, elem)
+		}
+		e.ArrEnd()
+	}
+	{
+		e.FieldStart("timestamp")
+		json.EncodeDateTime(e, s.Timestamp)
+	}
+}
+
+var jsonFieldsNameOfDiscoverPlaylistsRequestExisting = [2]string{
+	0: "ids",
+	1: "timestamp",
+}
+
+// Decode decodes DiscoverPlaylistsRequestExisting from json.
+func (s *DiscoverPlaylistsRequestExisting) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode DiscoverPlaylistsRequestExisting to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "ids":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				s.Ids = make([]uuid.UUID, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem uuid.UUID
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
+					elem = v
+					if err != nil {
+						return err
+					}
+					s.Ids = append(s.Ids, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"ids\"")
+			}
+		case "timestamp":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.Timestamp = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"timestamp\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode DiscoverPlaylistsRequestExisting")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfDiscoverPlaylistsRequestExisting) {
+					name = jsonFieldsNameOfDiscoverPlaylistsRequestExisting[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *DiscoverPlaylistsRequestExisting) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *DiscoverPlaylistsRequestExisting) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
 func (s *DiscoverPlaylistsResponse) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
@@ -8768,24 +8880,35 @@ func (s *DiscoverPlaylistsResponse) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *DiscoverPlaylistsResponse) encodeFields(e *jx.Encoder) {
 	{
-		e.FieldStart("playlists")
+		e.FieldStart("new")
 		e.ArrStart()
-		for _, elem := range s.Playlists {
+		for _, elem := range s.New {
 			elem.Encode(e)
 		}
 		e.ArrEnd()
 	}
 	{
-		if s.NextCursor.Set {
-			e.FieldStart("next_cursor")
-			s.NextCursor.Encode(e)
+		e.FieldStart("updated")
+		e.ArrStart()
+		for _, elem := range s.Updated {
+			elem.Encode(e)
 		}
+		e.ArrEnd()
+	}
+	{
+		e.FieldStart("removed")
+		e.ArrStart()
+		for _, elem := range s.Removed {
+			json.EncodeUUIDOf(e, elem)
+		}
+		e.ArrEnd()
 	}
 }
 
-var jsonFieldsNameOfDiscoverPlaylistsResponse = [2]string{
-	0: "playlists",
-	1: "next_cursor",
+var jsonFieldsNameOfDiscoverPlaylistsResponse = [3]string{
+	0: "new",
+	1: "updated",
+	2: "removed",
 }
 
 // Decode decodes DiscoverPlaylistsResponse from json.
@@ -8797,33 +8920,61 @@ func (s *DiscoverPlaylistsResponse) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "playlists":
+		case "new":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Playlists = make([]Playlist, 0)
+				s.New = make([]Playlist, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem Playlist
 					if err := elem.Decode(d); err != nil {
 						return err
 					}
-					s.Playlists = append(s.Playlists, elem)
+					s.New = append(s.New, elem)
 					return nil
 				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"playlists\"")
+				return errors.Wrap(err, "decode field \"new\"")
 			}
-		case "next_cursor":
+		case "updated":
+			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				s.NextCursor.Reset()
-				if err := s.NextCursor.Decode(d); err != nil {
+				s.Updated = make([]Playlist, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem Playlist
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.Updated = append(s.Updated, elem)
+					return nil
+				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"next_cursor\"")
+				return errors.Wrap(err, "decode field \"updated\"")
+			}
+		case "removed":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				s.Removed = make([]uuid.UUID, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem uuid.UUID
+					v, err := json.DecodeUUIDOf[uuid.UUID](d)
+					elem = v
+					if err != nil {
+						return err
+					}
+					s.Removed = append(s.Removed, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"removed\"")
 			}
 		default:
 			return d.Skip()
@@ -8835,7 +8986,7 @@ func (s *DiscoverPlaylistsResponse) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000001,
+		0b00000111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -22055,6 +22206,39 @@ func (s OptDateTimeRange) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptDateTimeRange) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes DiscoverPlaylistsRequestExisting as json.
+func (o OptDiscoverPlaylistsRequestExisting) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes DiscoverPlaylistsRequestExisting from json.
+func (o *OptDiscoverPlaylistsRequestExisting) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptDiscoverPlaylistsRequestExisting to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptDiscoverPlaylistsRequestExisting) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptDiscoverPlaylistsRequestExisting) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }

@@ -46,6 +46,10 @@ func (s *DiscoverPlaylistsRequest) setDefaults() {
 		val := uint16(25)
 		s.Limit.SetTo(val)
 	}
+	{
+		val := uint(0)
+		s.Offset.SetTo(val)
+	}
 }
 
 // setDefaults set default value of fields.

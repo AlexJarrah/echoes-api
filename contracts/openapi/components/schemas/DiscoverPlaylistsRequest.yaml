@@ -1,6 +1,23 @@
 DiscoverPlaylistsRequest:
   type: object
   properties:
+    existing:
+      type: object
+      required:
+        - ids
+        - timestamp
+      properties:
+        ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        timestamp:
+          type: string
+          format: date-time
+      description: |
+        Cached playlist IDs and the timestamp of the last refresh.
+        Cached playlists are not returned unless updated after timestamp.
     scopes:
       type: array
       uniqueItems: true
@@ -8,9 +25,7 @@ DiscoverPlaylistsRequest:
       items:
         $ref: "#/components/schemas/Visibility"
       default: [1, 2]
-      description: |
-        Visibility tiers to include. Results are ordered by
-        tier: most private to least.
+      description: Visibility tiers to include.
     limit:
       type: integer
       format: uint16
@@ -18,13 +33,7 @@ DiscoverPlaylistsRequest:
       maximum: 100
       default: 25
       description: Maximum number of playlists to return.
-    cursor:
-      type: string
-      nullable: true
-    exclude:
-      type: array
-      maxItems: 100
-      items:
-        type: string
-        format: uuid
-      description: Filter playlists by ID.
+    offset:
+      type: integer
+      format: uint
+      default: 0

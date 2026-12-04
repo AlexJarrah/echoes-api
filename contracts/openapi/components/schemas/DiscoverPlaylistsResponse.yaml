@@ -1,12 +1,23 @@
 DiscoverPlaylistsResponse:
   type: object
   required:
-    - playlists
+    - new
+    - updated
+    - removed
   properties:
-    playlists:
+    new:
       type: array
+      description: Playlists not present in existing.ids.
       items:
         $ref: "#/components/schemas/Playlist"
-    next_cursor:
-      type: string
-      nullable: true
+    updated:
+      type: array
+      description: Cached playlists that changed after existing.timestamp.
+      items:
+        $ref: "#/components/schemas/Playlist"
+    removed:
+      type: array
+      description: Cached playlists that are no longer visible.
+      items:
+        type: string
+        format: uuid

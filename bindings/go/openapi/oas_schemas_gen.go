@@ -2285,13 +2285,19 @@ func (*DiscoverPlaylistsInternalServerError) discoverPlaylistsRes() {}
 
 // Ref: #/components/schemas/DiscoverPlaylistsRequest
 type DiscoverPlaylistsRequest struct {
-	// Visibility tiers to include. Results are ordered by tier: most private to least.
+	// Cached playlist IDs and the timestamp of the last refresh. Cached playlists are not returned unless
+	// updated after timestamp.
+	Existing OptDiscoverPlaylistsRequestExisting `json:"existing"`
+	// Visibility tiers to include.
 	Scopes []Visibility `json:"scopes"`
 	// Maximum number of playlists to return.
-	Limit  OptUint16    `json:"limit"`
-	Cursor OptNilString `json:"cursor"`
-	// Filter playlists by ID.
-	Exclude []uuid.UUID `json:"exclude"`
+	Limit  OptUint16 `json:"limit"`
+	Offset OptUint   `json:"offset"`
+}
+
+// GetExisting returns the value of Existing.
+func (s *DiscoverPlaylistsRequest) GetExisting() OptDiscoverPlaylistsRequestExisting {
+	return s.Existing
 }
 
 // GetScopes returns the value of Scopes.
@@ -2304,14 +2310,14 @@ func (s *DiscoverPlaylistsRequest) GetLimit() OptUint16 {
 	return s.Limit
 }
 
-// GetCursor returns the value of Cursor.
-func (s *DiscoverPlaylistsRequest) GetCursor() OptNilString {
-	return s.Cursor
+// GetOffset returns the value of Offset.
+func (s *DiscoverPlaylistsRequest) GetOffset() OptUint {
+	return s.Offset
 }
 
-// GetExclude returns the value of Exclude.
-func (s *DiscoverPlaylistsRequest) GetExclude() []uuid.UUID {
-	return s.Exclude
+// SetExisting sets the value of Existing.
+func (s *DiscoverPlaylistsRequest) SetExisting(val OptDiscoverPlaylistsRequestExisting) {
+	s.Existing = val
 }
 
 // SetScopes sets the value of Scopes.
@@ -2324,40 +2330,76 @@ func (s *DiscoverPlaylistsRequest) SetLimit(val OptUint16) {
 	s.Limit = val
 }
 
-// SetCursor sets the value of Cursor.
-func (s *DiscoverPlaylistsRequest) SetCursor(val OptNilString) {
-	s.Cursor = val
+// SetOffset sets the value of Offset.
+func (s *DiscoverPlaylistsRequest) SetOffset(val OptUint) {
+	s.Offset = val
 }
 
-// SetExclude sets the value of Exclude.
-func (s *DiscoverPlaylistsRequest) SetExclude(val []uuid.UUID) {
-	s.Exclude = val
+// Cached playlist IDs and the timestamp of the last refresh. Cached playlists are not returned unless
+// updated after timestamp.
+type DiscoverPlaylistsRequestExisting struct {
+	Ids       []uuid.UUID `json:"ids"`
+	Timestamp time.Time   `json:"timestamp"`
+}
+
+// GetIds returns the value of Ids.
+func (s *DiscoverPlaylistsRequestExisting) GetIds() []uuid.UUID {
+	return s.Ids
+}
+
+// GetTimestamp returns the value of Timestamp.
+func (s *DiscoverPlaylistsRequestExisting) GetTimestamp() time.Time {
+	return s.Timestamp
+}
+
+// SetIds sets the value of Ids.
+func (s *DiscoverPlaylistsRequestExisting) SetIds(val []uuid.UUID) {
+	s.Ids = val
+}
+
+// SetTimestamp sets the value of Timestamp.
+func (s *DiscoverPlaylistsRequestExisting) SetTimestamp(val time.Time) {
+	s.Timestamp = val
 }
 
 // Ref: #/components/schemas/DiscoverPlaylistsResponse
 type DiscoverPlaylistsResponse struct {
-	Playlists  []Playlist   `json:"playlists"`
-	NextCursor OptNilString `json:"next_cursor"`
+	// Playlists not present in existing.ids.
+	New []Playlist `json:"new"`
+	// Cached playlists that changed after existing.timestamp.
+	Updated []Playlist `json:"updated"`
+	// Cached playlists that are no longer visible.
+	Removed []uuid.UUID `json:"removed"`
 }
 
-// GetPlaylists returns the value of Playlists.
-func (s *DiscoverPlaylistsResponse) GetPlaylists() []Playlist {
-	return s.Playlists
+// GetNew returns the value of New.
+func (s *DiscoverPlaylistsResponse) GetNew() []Playlist {
+	return s.New
 }
 
-// GetNextCursor returns the value of NextCursor.
-func (s *DiscoverPlaylistsResponse) GetNextCursor() OptNilString {
-	return s.NextCursor
+// GetUpdated returns the value of Updated.
+func (s *DiscoverPlaylistsResponse) GetUpdated() []Playlist {
+	return s.Updated
 }
 
-// SetPlaylists sets the value of Playlists.
-func (s *DiscoverPlaylistsResponse) SetPlaylists(val []Playlist) {
-	s.Playlists = val
+// GetRemoved returns the value of Removed.
+func (s *DiscoverPlaylistsResponse) GetRemoved() []uuid.UUID {
+	return s.Removed
 }
 
-// SetNextCursor sets the value of NextCursor.
-func (s *DiscoverPlaylistsResponse) SetNextCursor(val OptNilString) {
-	s.NextCursor = val
+// SetNew sets the value of New.
+func (s *DiscoverPlaylistsResponse) SetNew(val []Playlist) {
+	s.New = val
+}
+
+// SetUpdated sets the value of Updated.
+func (s *DiscoverPlaylistsResponse) SetUpdated(val []Playlist) {
+	s.Updated = val
+}
+
+// SetRemoved sets the value of Removed.
+func (s *DiscoverPlaylistsResponse) SetRemoved(val []uuid.UUID) {
+	s.Removed = val
 }
 
 func (*DiscoverPlaylistsResponse) discoverPlaylistsRes() {}
@@ -6422,6 +6464,52 @@ func (o OptDateTimeRange) Get() (v DateTimeRange, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptDateTimeRange) Or(d DateTimeRange) DateTimeRange {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptDiscoverPlaylistsRequestExisting returns new OptDiscoverPlaylistsRequestExisting with value set to v.
+func NewOptDiscoverPlaylistsRequestExisting(v DiscoverPlaylistsRequestExisting) OptDiscoverPlaylistsRequestExisting {
+	return OptDiscoverPlaylistsRequestExisting{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptDiscoverPlaylistsRequestExisting is optional DiscoverPlaylistsRequestExisting.
+type OptDiscoverPlaylistsRequestExisting struct {
+	Value DiscoverPlaylistsRequestExisting
+	Set   bool
+}
+
+// IsSet returns true if OptDiscoverPlaylistsRequestExisting was set.
+func (o OptDiscoverPlaylistsRequestExisting) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptDiscoverPlaylistsRequestExisting) Reset() {
+	var v DiscoverPlaylistsRequestExisting
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptDiscoverPlaylistsRequestExisting) SetTo(v DiscoverPlaylistsRequestExisting) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptDiscoverPlaylistsRequestExisting) Get() (v DiscoverPlaylistsRequestExisting, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptDiscoverPlaylistsRequestExisting) Or(d DiscoverPlaylistsRequestExisting) DiscoverPlaylistsRequestExisting {
 	if v, ok := o.Get(); ok {
 		return v
 	}
